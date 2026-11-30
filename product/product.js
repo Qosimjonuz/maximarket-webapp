@@ -101,6 +101,12 @@
         $('msg').classList.add('hide');
         $('page').classList.remove('hide');
         $('bar').classList.remove('hide');
+        // Forma ekranda ko'rinib tursa pastdagi doimiy tugma yashiriladi ("Tasdiqlash"ni yopmasin)
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (en) {
+                $('bar').classList.toggle('hide', en.some(function (e) { return e.isIntersecting; }));
+            }, { threshold: 0.35 }).observe($('form'));
+        }
         startFeed(p);
         post('/api/increment_view', { product_id: String(p.id) }).catch(function () {});
     }
