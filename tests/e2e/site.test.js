@@ -141,7 +141,19 @@ async function testPixelFunnel(browser, base) {
   await p.route('https://connect.facebook.net/**', (r) => r.fulfill({ contentType: 'application/javascript', body: '' }));
   await p.goto(base + '/product/index.html?id=' + PRODUCTS[0].id);
   await p.waitForSelector('#form');
-  await p.click('#goOrder');
+  await p.setViewportSize({ width: 390, height: 844 });
+  const lay = await p.evaluate(() => {
+    const f = document.getElementById('form').getBoundingClientRect(), d = document.getElementById('desc').getBoundingClientRect();
+    const btn = document.getElementById('submit').getBoundingClientRect();
+    return { formTop: f.top, descTop: d.top, btnBottom: btn.bottom };
+  });
+  assert.ok(lay.formTop < lay.descTop, 'buyurtma formasi tavsifdan oldin bo\'lishi kerak');
+  assert.ok(lay.formTop < 844 * 0.8, 'buyurtma formasi birinchi ekranda ko\'rinishi kerak: ' + lay.formTop);
+  await p.evaluate(() => document.getElementById('form').scrollIntoView());
+  await p.waitForFunction(() => document.getElementById('bar').classList.contains('hide'));
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await p.waitForFunction(() => !document.getElementById('bar').classList.contains('hide'));
+  await p.click('#goOrder');                       // pastdan tugma formaga olib boradi
   await p.focus('#name'); await p.focus('#phone');
   await p.fill('#name', 'Test Mijoz'); await p.fill('#phone', '+998901234567');
   await p.click('#submit');
