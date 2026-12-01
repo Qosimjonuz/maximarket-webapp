@@ -342,6 +342,12 @@ function renderCategories() {
     let html = `<button class="category-btn ${activeCategory === 'all' ? 'active' : ''}" data-act="category" data-v="all">
         <span class="cat-emoji">🌐</span><span class="cat-name">Barchasi</span>
     </button>`;
+    const nyCats = (window.MMNY && window.MMNY.categories) || [];
+    nyCats.forEach(cat => {
+        html += `<button class="category-btn ny-cat ${activeCategory === cat.id ? 'active' : ''}" data-act="category" data-v="${cat.id}">
+            <span class="cat-emoji">${cat.emoji}</span><span class="cat-name">${cat.name}</span>
+        </button>`;
+    });
     CATEGORIES.forEach(cat => {
         html += `<button class="category-btn ${activeCategory === cat.id ? 'active' : ''}" data-act="category" data-v="${cat.id}">
             <span class="cat-emoji">${cat.emoji}</span><span class="cat-name">${cat.name}</span>
@@ -365,8 +371,9 @@ function filterProducts() {
         const matchesSearch = !query ||
             (p.title || '').toLowerCase().includes(query) ||
             (p.description || '').toLowerCase().includes(query);
+        const nyTest = window.MMNY && window.MMNY.categoryTest(activeCategory);
         const matchesCategory = activeCategory === 'all' ||
-            (p.categories && p.categories.includes(activeCategory));
+            (nyTest ? nyTest(p) : (p.categories && p.categories.includes(activeCategory)));
         return matchesSearch && matchesCategory;
     });
     clearBtn.style.display = query ? 'flex' : 'none';
@@ -516,6 +523,7 @@ function buildProductCard(p) {
                 class="product-img"
             >
             ${discountPercent > 0 ? `<div class="discount-badge-h">-${discountPercent}%</div>` : ''}
+            ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">🎁 Sovg\'aga zo\'r</div>' : ''}
         </div>
         <div class="product-title-h">${(p.title || '').substring(0, 40)}</div>
         ${colorsHtml}
@@ -548,6 +556,7 @@ function buildBigProductCard(p) {
                 class="product-img"
             >
             ${discountPercent > 0 ? `<div class="discount-badge-h">-${discountPercent}%</div>` : ''}
+            ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">🎁 Sovg\'aga zo\'r</div>' : ''}
         </div>
         <div class="big-product-body">
             <div class="big-product-title">${p.title || ''}</div>
@@ -1071,6 +1080,7 @@ async function submitOrder(event) {
         statusEl.innerText = "✅ Buyurtmangiz qabul qilindi!";
         statusEl.className = "status ok";
         setTimeout(() => {
+            if (window.MMNY && window.MMNY.active) window.MMNY.celebrate();
             try { tg.showAlert("Buyurtmangiz qabul qilindi!"); } catch(e) {}
             closeModal();
         }, 500);
@@ -1088,6 +1098,7 @@ async function submitOrder(event) {
                 statusEl.innerText = "✅ Buyurtmangiz qabul qilindi!";
                 statusEl.className = "status ok";
                 setTimeout(() => {
+                    if (window.MMNY && window.MMNY.active) window.MMNY.celebrate();
                     alert("Buyurtmangiz qabul qilindi!\n\nTez orada operatorlarimiz siz bilan bog'lanadi.");
                     closeModal();
                 }, 500);
