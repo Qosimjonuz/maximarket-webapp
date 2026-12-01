@@ -2,9 +2,9 @@
    Muhim: HTML/JS/CSS uchun "network-first" — sayt yangilansa, ilova ham
    darhol yangi versiyani oladi (eski kesh muammosi bo'lmaydi).
    API (Railway) hech qachon keshlanmaydi — doim jonli ma'lumot. */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const STATIC_CACHE = 'maximarket-static-' + VERSION;
-const APP_SHELL = ['/', '/index.html', '/style.css', '/app.js', '/lock.js', '/manifest.json', '/icons/icon-512.png'];
+const APP_SHELL = ['/', '/index.html', '/style.css', '/app.js', '/lock.js', '/delivery.js', '/manifest.json', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
