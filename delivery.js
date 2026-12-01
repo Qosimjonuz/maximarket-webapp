@@ -34,16 +34,28 @@
         return e;
     }
 
-    function close() {
+    // Telefonning "orqaga" tugmasi saytdan chiqib ketmasin: oyna ochilganda tarixga belgi qo'yiladi,
+    // orqaga bosilsa faqat oyna yopiladi.
+    function remove() {
         var o = document.getElementById('dlv-overlay');
         if (o) o.remove();
         document.removeEventListener('keydown', onKey);
     }
 
+    function close() {
+        if (!document.getElementById('dlv-overlay')) return;
+        if (history.state && history.state.dlv) history.back();   // popstate oynani yopadi
+        else remove();
+    }
+
+    window.addEventListener('popstate', function () {
+        if (document.getElementById('dlv-overlay')) remove();
+    });
+
     function onKey(e) { if (e.key === 'Escape') close(); }
 
     function open() {
-        close();
+        remove();
         var cur = current()[0];
         var overlay = el('div', 'dlv-overlay');
         overlay.id = 'dlv-overlay';
@@ -57,7 +69,7 @@
         x.addEventListener('click', close);
         var h = el('h2', 'dlv-title', 'Buyurtmani qayerga yetkazamiz');
         h.id = 'dlv-title';
-        var p = el('p', 'dlv-sub', 'Yetkazib berish muddati va narxini mahsulot sahifasida ko‘rsatamiz.');
+        var p = el('p', 'dlv-sub', 'Hududingizni tanlang: yetkazib berish narxi va muddati.');
         var list = el('div', 'dlv-list');
         REGIONS.forEach(function (r) {
             var b = el('button', 'dlv-item' + (r[0] === cur ? ' active' : ''));
@@ -82,6 +94,7 @@
         overlay.appendChild(sheet);
         overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
         document.body.appendChild(overlay);
+        try { if (!(history.state && history.state.dlv)) history.pushState({ dlv: 1 }, ''); } catch (e) {}
         document.addEventListener('keydown', onKey);
         var a = sheet.querySelector('.dlv-item.active');
         if (a && a.focus) a.focus();
