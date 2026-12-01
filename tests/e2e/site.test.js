@@ -205,7 +205,8 @@ async function testNewYear(browser, base) {
 }
 
 async function testLang(browser, base) {
-  const { p, errors } = await page(browser, base, (req) => (req.url().includes('/api/products') ? { products: PRODUCTS } : null));
+  const prods = PRODUCTS.map((x) => ({ ...x, title: x.name + ' &#x27;uz', title_ru: 'Товар <b>' + x.id.slice(-1) }));
+  const { p, errors } = await page(browser, base, (req) => (req.url().includes('/api/products') ? { products: prods } : null));
   await p.addInitScript(() => { try { localStorage.setItem('mm_lang', 'ru'); } catch (e) {} });
   await p.goto(base + '/index.html');
   await p.waitForSelector('.product-card-h, .big-product-card', { timeout: 10000 });
@@ -217,6 +218,9 @@ async function testLang(browser, base) {
     buy: document.querySelector('.buy-btn-h').textContent.trim(),
   }));
   assert.deepStrictEqual(r, { lang: 'ru', code: 'RU', ph: 'Поиск товаров...', all: 'Все', buy: '🛒 Купить' }, JSON.stringify(r));
+  const titles = await p.$$eval('.product-title-h', (x) => x.map((e) => e.textContent));
+  assert.ok(titles.length && titles.every((t) => /^Товар <b>\d$/.test(t)), 'mahsulot nomi rus tilida va xavfsiz: ' + titles);
+  assert.strictEqual(await p.$$eval('.product-title-h b', (x) => x.length), 0, 'nomdagi HTML ishlamasligi kerak');
   await p.click('.lang-btn');
   assert.strictEqual(await p.$$eval('.lang-item', (x) => x.length), 3, 'til menyusi: 3 til');
   assert.deepStrictEqual(errors, [], 'til: JS xato');
