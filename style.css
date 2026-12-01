@@ -119,7 +119,8 @@ body::before {
     display: flex; align-items: center;
     background: #fff; border-radius: 10px;
     padding: 3px 12px; margin: 0 12px 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    border: 2px solid #0a84ff;
+    box-shadow: 0 2px 8px rgba(10,132,255,0.18);
     /* Pastga surilganda ham ekran tepasida turadi */
     position: sticky; top: calc(6px + env(safe-area-inset-top)); z-index: 60;
 }
@@ -1366,3 +1367,52 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 #install-btn { background: #fff; color: #1565c0; }
 .install-x { background: transparent; color: #fff; padding: 6px 8px; }
 .install-bar.hidden { display: none; }
+
+/* ============ LOKATSIYA VA PROFIL TUGMALARI (2026-12-02) ============ */
+.loc-btn, .profile-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; border: none; cursor: pointer; text-decoration: none;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #eaf3ff; color: #0a84ff;
+    -webkit-tap-highlight-color: transparent;
+}
+.loc-btn:active, .profile-btn:active { transform: scale(0.94); }
+.loc-btn:focus-visible, .profile-btn:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
+.profile-btn { background: #0a84ff; color: #fff; box-shadow: 0 2px 8px rgba(10,132,255,0.35); }
+
+/* ============ YETKAZIB BERISH OYNASI ============ */
+.dlv-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.45);
+    display: flex; align-items: flex-end; justify-content: center;
+}
+.dlv-sheet {
+    position: relative; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: #fff; border-radius: 20px 20px 0 0;
+    padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
+    animation: dlvUp .22s ease-out;
+}
+@keyframes dlvUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.dlv-close {
+    position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+    border: none; border-radius: 50%; background: #f1f1f1; cursor: pointer; font-size: 14px;
+}
+.dlv-title { font-size: 21px; font-weight: 800; color: #111; margin: 0 40px 6px 0; }
+.dlv-sub { font-size: 13px; color: #8a8a8a; margin: 0 0 12px; line-height: 1.45; }
+.dlv-list { display: flex; flex-direction: column; }
+.dlv-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; padding: 13px 6px; background: none; border: none;
+    border-bottom: 1px solid #f0f0f0; cursor: pointer; text-align: left; font: inherit;
+}
+.dlv-item:last-child { border-bottom: none; }
+.dlv-name { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: #222; }
+.dlv-check {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 900; color: #fff;
+}
+.dlv-item.active .dlv-check { background: #22a447; }
+.dlv-item.active .dlv-name { font-weight: 800; }
+.dlv-info { font-size: 13px; color: #9a9a9a; white-space: nowrap; }
+.dlv-item.active .dlv-info { color: #555; font-weight: 700; }
+@media (max-width: 360px) { .dlv-info { font-size: 11.5px; } .dlv-name { font-size: 14.5px; } }
