@@ -336,6 +336,22 @@ function updateBanner() {
 }
 
 
+
+function escapeHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+// Mahsulot nomi tanlangan tilda (bazada title_ru/title_en bo'lsa), bo'lmasa o'zbekcha
+function ptitle(p) {
+    const l = window.MMLang && window.MMLang.lang;
+    return unent((p && l && l !== 'uz' && p['title_' + l]) || (p && p.title) || '');
+}
+// Bazadagi ba'zi nomlarda &#x27; kabi HTML belgilar saqlangan: oddiy matnga qaytariladi (keyin escapeHtml)
+function unent(s) {
+    let v = String(s);
+    for (let i = 0; i < 2; i++) v = v.replace(/&(amp|lt|gt|quot|#39|#x27);/g, (m, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'" }[e]));
+    return v;
+}
+
 // ==================== KATEGORIYALAR ====================
 function renderCategories() {
     const scroll = document.getElementById('categories-scroll');
@@ -370,6 +386,7 @@ function filterProducts() {
     filteredProducts = products.filter(p => {
         const matchesSearch = !query ||
             (p.title || '').toLowerCase().includes(query) ||
+            ptitle(p).toLowerCase().includes(query) ||
             (p.description || '').toLowerCase().includes(query);
         const nyTest = window.MMNY && window.MMNY.categoryTest(activeCategory);
         const matchesCategory = activeCategory === 'all' ||
@@ -518,14 +535,14 @@ function buildProductCard(p) {
                 src="${PLACEHOLDER_PIXEL}"
                 data-src="${realImg || ''}"
                 data-fallback="${fallbackImg || ''}"
-                alt="${(p.title || '').substring(0, 30)}"
+                alt="${escapeHtml(ptitle(p).substring(0, 30))}"
                 decoding="async"
                 class="product-img"
             >
             ${discountPercent > 0 ? `<div class="discount-badge-h">-${discountPercent}%</div>` : ''}
             ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">🎁 Sovg\'aga zo\'r</div>' : ''}
         </div>
-        <div class="product-title-h">${(p.title || '').substring(0, 40)}</div>
+        <div class="product-title-h">${escapeHtml(ptitle(p).substring(0, 40))}</div>
         ${colorsHtml}
         <div class="product-price-h">
             ${p.price > p.discount_price ? `<span class="old-price-h">${p.price.toLocaleString()}</span>` : ''}
@@ -551,7 +568,7 @@ function buildBigProductCard(p) {
                 src="${PLACEHOLDER_PIXEL}"
                 data-src="${realImg || ''}"
                 data-fallback="${fallbackImg || ''}"
-                alt="${(p.title || '').substring(0, 30)}"
+                alt="${escapeHtml(ptitle(p).substring(0, 30))}"
                 decoding="async"
                 class="product-img"
             >
@@ -559,7 +576,7 @@ function buildBigProductCard(p) {
             ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">🎁 Sovg\'aga zo\'r</div>' : ''}
         </div>
         <div class="big-product-body">
-            <div class="big-product-title">${p.title || ''}</div>
+            <div class="big-product-title">${escapeHtml(ptitle(p))}</div>
             ${description ? `<div class="big-product-desc">${description}${(p.description || '').length > 150 ? '...' : ''}</div>` : ''}
             <div class="big-product-price-block">
                 ${p.price > p.discount_price ? `<span class="big-old-price">${p.price.toLocaleString()} so'm</span>` : ''}
@@ -792,7 +809,7 @@ async function openModal(id) {
     selectedSize = null;
     selectedColor = null;
 
-    document.getElementById('modal-title').innerText = currentProduct.title || '';
+    document.getElementById('modal-title').innerText = ptitle(currentProduct);
 
     const oldPriceEl = document.getElementById('modal-old-price');
     const discountBadgeEl = document.getElementById('modal-discount-badge');

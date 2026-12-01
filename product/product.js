@@ -10,6 +10,15 @@
         'moviy': ['Moviy', '#29b6f6'], 'yashil-och': ['Och yashil', '#66bb6a'], 'chegirma-1': ['Marjon', '#ff7043']
     };
     var $ = function (id) { return document.getElementById(id); };
+    // Mahsulot nomi tanlangan tilda (title_ru/title_en), bo'lmasa o'zbekcha
+    function ptitle(p) {
+        var l = window.MMLang && window.MMLang.lang;
+        var v = String((p && l && l !== 'uz' && p['title_' + l]) || (p && p.title) || '');
+        for (var i = 0; i < 2; i++) v = v.replace(/&(amp|lt|gt|quot|#39|#x27);/g, function (m, e) {
+            return { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'" }[e];
+        });
+        return v;
+    }
     var openedAt = Date.now(), allProducts = [], product = null, idx = 0, size = '', color = '';
 
     function showMsg(html) { var m = $('msg'); m.innerHTML = html; m.classList.remove('hide'); }
@@ -73,7 +82,7 @@
     function render() {
         var p = product;
         document.title = (p.title || 'Mahsulot') + ' — MaxiMarket';
-        $('title').textContent = p.title || '';
+        $('title').textContent = ptitle(p);
         var price = p.discount_price || p.price || 0;
         $('price').textContent = num(price);
         if (p.price > price) {
@@ -124,7 +133,7 @@
             im.loading = 'lazy'; im.decoding = 'async'; im.alt = '';
             withFallback(im, (q.images || [])[0]);
             im.src = imgUrl((q.images || [])[0], 400);
-            var t = document.createElement('div'); t.className = 't'; t.textContent = (q.title || '').slice(0, 60);
+            var t = document.createElement('div'); t.className = 't'; t.textContent = ptitle(q).slice(0, 60);
             var price = q.discount_price || q.price || 0;
             var o = document.createElement('div'); o.className = 'o'; o.textContent = q.price > price ? num(q.price) : '';
             var n = document.createElement('div'); n.className = 'n'; n.textContent = num(price) + " so'm";
