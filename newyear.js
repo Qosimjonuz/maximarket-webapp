@@ -67,7 +67,7 @@
     }
 
     function hat() {
-        var left = document.querySelector('.header-left');
+        var left = document.querySelector('.logo-wrap') || document.querySelector('.header-left');
         if (!left) return;
         left.classList.add('ny-logo-wrap');
         var h = el('span', 'ny-hat');

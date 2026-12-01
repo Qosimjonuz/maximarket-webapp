@@ -1435,3 +1435,34 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 }
 .lang-item.active { background: #eaf3ff; color: #0a84ff; font-weight: 800; }
 @media (max-width: 360px) { .lang-btn { padding: 0 8px; } .brand-text { font-size: 17px; } }
+
+/* ============ IJTIMOIY TARMOQ TUGMALARI (2026-12-02) ============ */
+.logo-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
+.soc-btn {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 30px; height: 30px; border-radius: 50%; color: #fff; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.soc-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.soc-tg { background: #229ed9; }
+.soc-btn:active { transform: scale(0.94); }
+.soc-btn:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
+.header-left { gap: 6px; }
+.header-right { gap: 6px; }
+@media (max-width: 420px) {
+    .app-header { padding-left: 10px; padding-right: 10px; }
+    .logo-img { width: 34px; height: 34px; }
+    .brand-text { font-size: 16px; }
+    .loc-btn, .profile-btn { width: 32px; height: 32px; }
+    .lang-btn { height: 32px; padding: 0 7px; font-size: 12px; }
+    .lang-btn svg { width: 15px; height: 15px; }
+}
+@media (max-width: 380px) {
+    .header-left, .header-right { gap: 4px; }
+    .soc-btn { width: 28px; height: 28px; }
+    .soc-btn svg { width: 16px; height: 16px; }
+    .logo-img { width: 30px; height: 30px; }
+    .brand-text { font-size: 14px; letter-spacing: 0; }
+    .lang-btn { padding: 0 6px; }
+}
+@media (max-width: 330px) { .brand-text { display: none; } }
