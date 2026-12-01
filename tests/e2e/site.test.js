@@ -223,6 +223,8 @@ async function testLang(browser, base) {
   assert.strictEqual(await p.$$eval('.product-title-h b', (x) => x.length), 0, 'nomdagi HTML ishlamasligi kerak');
   await p.click('.lang-btn');
   assert.strictEqual(await p.$$eval('.lang-item', (x) => x.length), 3, 'til menyusi: 3 til');
+  await p.goto(base + '/product/index.html?id=' + prods[0].id);
+  await p.waitForFunction(() => /Товар/.test(document.title), null, { timeout: 10000 });
   assert.deepStrictEqual(errors, [], 'til: JS xato');
   await p.close();
   console.log('✓ til: rus tilida interfeys, til menyusi (uz, ru, en)');

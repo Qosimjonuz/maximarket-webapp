@@ -81,7 +81,7 @@
 
     function render() {
         var p = product;
-        document.title = (p.title || 'Mahsulot') + ' — MaxiMarket';
+        document.title = (ptitle(p) || 'Mahsulot') + ' — MaxiMarket';
         $('title').textContent = ptitle(p);
         var price = p.discount_price || p.price || 0;
         $('price').textContent = num(price);
