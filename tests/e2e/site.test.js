@@ -169,12 +169,48 @@ async function testPixelFunnel(browser, base) {
   console.log('✓ pixel: ViewContent, AddToCart, InitiateCheckout, Lead, Purchase (UZS, shaxsiy ma\'lumotsiz)');
 }
 
+async function testNewYear(browser, base) {
+  // Toshkent = UTC+5. 15-dekabr: bezaklar bor; 3-yanvar 00:00:01: hammasi o'chgan
+  const run = async (iso) => {
+    const { p, errors } = await page(browser, base, (req) => (req.url().includes('/api/products') ? { products: PRODUCTS } : null));
+    await p.clock.install({ time: new Date(iso) });
+    await p.goto(base + '/index.html');
+    await p.waitForSelector('.product-card-h, .big-product-card', { timeout: 10000 });
+    const r = await p.evaluate(() => ({
+      on: document.documentElement.classList.contains('ny-on'),
+      hat: !!document.querySelector('.ny-hat'), garland: !!document.querySelector('.ny-garland'),
+      snow: document.querySelectorAll('.ny-flake').length, bar: (document.querySelector('.ny-bar') || {}).textContent || '',
+      cats: [...document.querySelectorAll('.category-btn.ny-cat')].map((b) => b.dataset.v),
+    }));
+    assert.deepStrictEqual(errors, [], 'Yangi yil: JS xato');
+    return { p, r };
+  };
+  let { p, r } = await run('2026-12-15T07:00:00Z');
+  assert.ok(r.on && r.hat && r.garland && r.snow > 0, 'dekabrda bezaklar bo\'lishi kerak');
+  assert.ok(/Yangi yilga qoldi:\s*16 kun/.test(r.bar), 'taymer 31-dekabrgacha: ' + r.bar);
+  assert.ok(/27-dekabrgacha/.test(r.bar), 'yetkazib berish eslatmasi');
+  assert.deepStrictEqual(r.cats, ['ny', 'ny100', 'ny200']);
+  await p.click('.category-btn[data-v="ny100"]');
+  await p.waitForTimeout(200);
+  const ids = await p.$$eval('#main-grid [data-id]', (x) => [...new Set(x.map((e) => e.getAttribute('data-id')))]);
+  assert.deepStrictEqual(ids, [PRODUCTS[0].id], '100 minggacha filtri: ' + ids);
+  await p.close();
+  ({ p, r } = await run('2027-01-02T18:59:30Z'));
+  assert.ok(r.on && /Yangi yilingiz bilan/.test(r.bar), '2-yanvar kechqurun hali bor, bayram tabrigi');
+  await p.close();
+  ({ p, r } = await run('2027-01-02T19:00:01Z'));
+  assert.ok(!r.on && !r.hat && !r.garland && r.snow === 0 && !r.bar && r.cats.length === 0, '3-yanvar 00:00 da hammasi o\'chgan');
+  await p.close();
+  console.log('✓ Yangi yil: bezaklar, 31-dekabr taymeri, byudjet filtri, 2-yanvar 23:59 da o\'chadi');
+}
+
 (async () => {
   const srv = await serve();
   const base = 'http://127.0.0.1:' + srv.address().port;
   const browser = await launch();
   try {
     await testHome(browser, base);
+    await testNewYear(browser, base);
     await testStudio(browser, base);
     await testStudioMenu(browser, base);
     await testPixelFunnel(browser, base);
