@@ -345,6 +345,11 @@ function ptitle(p) {
     const l = window.MMLang && window.MMLang.lang;
     return unent((p && l && l !== 'uz' && p['title_' + l]) || (p && p.title) || '');
 }
+// Tavsif tanlangan tilda; serverda HTML-escape qilingan holda keladi (innerHTML uchun shunday qoladi)
+function pdesc(p) {
+    const l = window.MMLang && window.MMLang.lang;
+    return (p && l && l !== 'uz' && p['description_' + l]) || (p && p.description) || '';
+}
 // Bazadagi ba'zi nomlarda &#x27; kabi HTML belgilar saqlangan: oddiy matnga qaytariladi (keyin escapeHtml)
 function unent(s) {
     let v = String(s);
@@ -387,7 +392,8 @@ function filterProducts() {
         const matchesSearch = !query ||
             (p.title || '').toLowerCase().includes(query) ||
             ptitle(p).toLowerCase().includes(query) ||
-            (p.description || '').toLowerCase().includes(query);
+            (p.description || '').toLowerCase().includes(query) ||
+            pdesc(p).toLowerCase().includes(query);
         const nyTest = window.MMNY && window.MMNY.categoryTest(activeCategory);
         const matchesCategory = activeCategory === 'all' ||
             (nyTest ? nyTest(p) : (p.categories && p.categories.includes(activeCategory)));
@@ -558,7 +564,7 @@ function buildBigProductCard(p) {
     const productId = String(p.id);
     const realImg = getImageUrl(p.images && p.images[0], 600);
     const fallbackImg = originalImageUrl(p.images && p.images[0]);
-    const description = (p.description || '').substring(0, 150);
+    const description = pdesc(p).substring(0, 150);
 
     return `
     <div class="big-product-card" data-id="${productId}">
@@ -577,7 +583,7 @@ function buildBigProductCard(p) {
         </div>
         <div class="big-product-body">
             <div class="big-product-title">${escapeHtml(ptitle(p))}</div>
-            ${description ? `<div class="big-product-desc">${description}${(p.description || '').length > 150 ? '...' : ''}</div>` : ''}
+            ${description ? `<div class="big-product-desc">${description}${pdesc(p).length > 150 ? '...' : ''}</div>` : ''}
             <div class="big-product-price-block">
                 ${p.price > p.discount_price ? `<span class="big-old-price">${p.price.toLocaleString()} so'm</span>` : ''}
                 <span class="big-new-price">${(p.discount_price || 0).toLocaleString()} so'm</span>
@@ -828,7 +834,7 @@ async function openModal(id) {
     document.getElementById('modal-sold').innerText = currentProduct.sold || 0;
 
     const descEl = document.getElementById('modal-description');
-    const formatted = formatDescription(currentProduct.description);
+    const formatted = formatDescription(pdesc(currentProduct));
     descEl.innerHTML = formatted;
     descEl.style.display = formatted ? 'block' : 'none';
 

@@ -205,7 +205,7 @@ async function testNewYear(browser, base) {
 }
 
 async function testLang(browser, base) {
-  const prods = PRODUCTS.map((x) => ({ ...x, title: x.name + ' &#x27;uz', title_ru: 'Товар <b>' + x.id.slice(-1) }));
+  const prods = PRODUCTS.map((x) => ({ ...x, title: x.name + ' &#x27;uz', title_ru: 'Товар <b>' + x.id.slice(-1), description: 'Tavsif', description_ru: 'Описание &amp; детали' }));
   const { p, errors } = await page(browser, base, (req) => (req.url().includes('/api/products') ? { products: prods } : null));
   await p.addInitScript(() => { try { localStorage.setItem('mm_lang', 'ru'); } catch (e) {} });
   await p.goto(base + '/index.html');
@@ -225,6 +225,7 @@ async function testLang(browser, base) {
   assert.strictEqual(await p.$$eval('.lang-item', (x) => x.length), 3, 'til menyusi: 3 til');
   await p.goto(base + '/product/index.html?id=' + prods[0].id);
   await p.waitForFunction(() => /Товар/.test(document.title), null, { timeout: 10000 });
+  await p.waitForFunction(() => /Описание & детали/.test(document.getElementById('desc').textContent), null, { timeout: 10000 });
   assert.deepStrictEqual(errors, [], 'til: JS xato');
   await p.close();
   console.log('✓ til: rus tilida interfeys, til menyusi (uz, ru, en)');

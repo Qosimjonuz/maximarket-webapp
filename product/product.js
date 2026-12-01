@@ -92,7 +92,12 @@
         }
         $('stock').textContent = p.stock || 0;
         $('sold').textContent = p.sold || 0;
-        (p.description || '').split('\n').forEach(function (line) {
+        var l = window.MMLang && window.MMLang.lang;
+        var desc = String((l && l !== 'uz' && p['description_' + l]) || p.description || '');
+        for (var k = 0; k < 2; k++) desc = desc.replace(/&(amp|lt|gt|quot|#39|#x27);/g, function (m, e) {
+            return { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'" }[e];
+        });   // textContent bilan chiqadi: escape belgilarini oddiy matnga qaytaramiz
+        desc.split('\n').forEach(function (line) {
             line = line.trim();
             if (!line) return;
             var el = document.createElement('p');
