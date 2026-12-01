@@ -1416,3 +1416,22 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .dlv-info { font-size: 13px; color: #9a9a9a; white-space: nowrap; }
 .dlv-item.active .dlv-info { color: #555; font-weight: 700; }
 @media (max-width: 360px) { .dlv-info { font-size: 11.5px; } .dlv-name { font-size: 14.5px; } }
+
+/* ============ TIL TANLASH (2026-12-02) ============ */
+.header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.lang-btn {
+    display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px;
+    border: none; border-radius: 18px; background: #eaf3ff; color: #0a84ff;
+    font-weight: 800; font-size: 13px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.lang-btn:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
+.lang-menu {
+    position: absolute; z-index: 1100; min-width: 150px; padding: 6px;
+    background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+.lang-item {
+    display: block; width: 100%; text-align: left; padding: 10px 12px; border: none; background: none;
+    border-radius: 10px; font: inherit; font-size: 15px; color: #222; cursor: pointer;
+}
+.lang-item.active { background: #eaf3ff; color: #0a84ff; font-weight: 800; }
+@media (max-width: 360px) { .lang-btn { padding: 0 8px; } .brand-text { font-size: 17px; } }

@@ -204,6 +204,26 @@ async function testNewYear(browser, base) {
   console.log('✓ Yangi yil: bezaklar, 31-dekabr taymeri, byudjet filtri, 2-yanvar 23:59 da o\'chadi');
 }
 
+async function testLang(browser, base) {
+  const { p, errors } = await page(browser, base, (req) => (req.url().includes('/api/products') ? { products: PRODUCTS } : null));
+  await p.addInitScript(() => { try { localStorage.setItem('mm_lang', 'ru'); } catch (e) {} });
+  await p.goto(base + '/index.html');
+  await p.waitForSelector('.product-card-h, .big-product-card', { timeout: 10000 });
+  await p.waitForTimeout(200);
+  const r = await p.evaluate(() => ({
+    lang: document.documentElement.lang, code: document.querySelector('[data-lang-code]').textContent,
+    ph: document.getElementById('search-input').placeholder,
+    all: document.querySelector('.category-btn[data-v="all"] .cat-name').textContent,
+    buy: document.querySelector('.buy-btn-h').textContent.trim(),
+  }));
+  assert.deepStrictEqual(r, { lang: 'ru', code: 'RU', ph: 'Поиск товаров...', all: 'Все', buy: '🛒 Купить' }, JSON.stringify(r));
+  await p.click('.lang-btn');
+  assert.strictEqual(await p.$$eval('.lang-item', (x) => x.length), 3, 'til menyusi: 3 til');
+  assert.deepStrictEqual(errors, [], 'til: JS xato');
+  await p.close();
+  console.log('✓ til: rus tilida interfeys, til menyusi (uz, ru, en)');
+}
+
 (async () => {
   const srv = await serve();
   const base = 'http://127.0.0.1:' + srv.address().port;
@@ -211,6 +231,7 @@ async function testNewYear(browser, base) {
   try {
     await testHome(browser, base);
     await testNewYear(browser, base);
+    await testLang(browser, base);
     await testStudio(browser, base);
     await testStudioMenu(browser, base);
     await testPixelFunnel(browser, base);

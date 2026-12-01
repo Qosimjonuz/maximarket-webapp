@@ -1081,7 +1081,7 @@ async function submitOrder(event) {
         statusEl.className = "status ok";
         setTimeout(() => {
             if (window.MMNY && window.MMNY.active) window.MMNY.celebrate();
-            try { tg.showAlert("Buyurtmangiz qabul qilindi!"); } catch(e) {}
+            try { tg.showAlert((window.t || String)("Buyurtmangiz qabul qilindi!")); } catch(e) {}
             closeModal();
         }, 500);
     } else {
@@ -1099,7 +1099,7 @@ async function submitOrder(event) {
                 statusEl.className = "status ok";
                 setTimeout(() => {
                     if (window.MMNY && window.MMNY.active) window.MMNY.celebrate();
-                    alert("Buyurtmangiz qabul qilindi!\n\nTez orada operatorlarimiz siz bilan bog'lanadi.");
+                    alert((window.t || String)("Buyurtmangiz qabul qilindi!\n\nTez orada operatorlarimiz siz bilan bog'lanadi."));
                     closeModal();
                 }, 500);
             } else {
