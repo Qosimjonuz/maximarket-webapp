@@ -831,7 +831,6 @@ async function openModal(id) {
     }
     document.getElementById('modal-price').innerText = (currentProduct.discount_price || 0).toLocaleString();
     document.getElementById('modal-stock').innerText = currentProduct.stock || 0;
-    document.getElementById('modal-sold').innerText = currentProduct.sold || 0;
 
     const descEl = document.getElementById('modal-description');
     const formatted = formatDescription(pdesc(currentProduct));
