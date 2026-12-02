@@ -1,5 +1,5 @@
 // ==================== ILOVA QULFI (PIN-kod) ====================
-// Faqat o'rnatilgan ilova rejimida ishlaydi (brauzer va Telegramda emas).
+// Faqat Google Play ilovasida (TWA) ishlaydi: brauzer, Telegram va brauzerdan o'rnatilgan yorliqda emas (early.js).
 (function () {
     if (!document.documentElement.classList.contains('is-app')) return;
 
