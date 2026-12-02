@@ -241,7 +241,6 @@
         }, { passive: true });
         $('phone').addEventListener('input', function () { this.value = formatPhone(this.value); });
         $('phone').addEventListener('focus', function () { if (!this.value) this.value = '+998'; });
-        $('goOrder').addEventListener('click', function () { track('AddToCart', 'atc'); $('form').scrollIntoView({ behavior: 'smooth' }); });
         $('form').addEventListener('focusin', function () { track('AddToCart', 'atc'); });
         $('form').addEventListener('submit', submit);
         fetch(API_URL + '/api/products').then(function (r) { return r.json(); }).then(function (d) {
