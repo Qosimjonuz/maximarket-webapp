@@ -91,7 +91,6 @@
             $('badge').classList.remove('hide');
         }
         $('stock').textContent = p.stock || 0;
-        $('sold').textContent = p.sold || 0;
         var l = window.MMLang && window.MMLang.lang;
         var desc = String((l && l !== 'uz' && p['description_' + l]) || p.description || '');
         for (var k = 0; k < 2; k++) desc = desc.replace(/&(amp|lt|gt|quot|#39|#x27);/g, function (m, e) {
