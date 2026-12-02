@@ -153,7 +153,7 @@ async function testPixelFunnel(browser, base) {
   await p.waitForFunction(() => document.getElementById('bar').classList.contains('hide'));
   await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await p.waitForFunction(() => !document.getElementById('bar').classList.contains('hide'));
-  await p.click('#goOrder');                       // pastdan tugma formaga olib boradi
+  assert.strictEqual(await p.getAttribute('#goHome', 'href'), '/', 'pastdagi tugma bosh sahifaga olib boradi');
   await p.focus('#name'); await p.focus('#phone');
   await p.fill('#name', 'Test Mijoz'); await p.fill('#phone', '+998901234567');
   await p.click('#submit');

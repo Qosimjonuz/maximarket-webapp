@@ -59,6 +59,7 @@
             ['📦 Доставка по всему Узбекистану | Оплата при получении', '📦 Delivery across Uzbekistan | Pay on delivery'],
         '🛍 Sizga yoqishi mumkin': ['🛍 Вам может понравиться', '🛍 You may also like'],
         'Bosh sahifa': ['Главная', 'Home'],
+        '🏠 Bosh sahifa': ['🏠 Главная', '🏠 Home'],
         "Bosh sahifaga o'tish": ['На главную', 'Go to home page'],
         '❌ Ism kamida 4 harf!': ['❌ Имя: минимум 4 буквы!', '❌ Name must be at least 4 letters!'],
         "❌ Telefon to'liq emas!": ['❌ Номер телефона неполный!', '❌ Phone number is incomplete!'],
