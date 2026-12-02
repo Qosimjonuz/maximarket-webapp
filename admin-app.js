@@ -1314,9 +1314,10 @@ window.addEventListener('DOMContentLoaded', function () {
     else { i.type = 'password'; this.innerText = '👁'; }
   });
 
-  document.getElementById('login-btn').addEventListener('click', async function () {
+  document.getElementById('login-form').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
     var pwd = document.getElementById('password-input').value.trim();
-    var s = document.getElementById('login-status'), b = this;
+    var s = document.getElementById('login-status'), b = document.getElementById('login-btn');
     if (!pwd) { s.innerText = "❌ Parolni kiriting!"; s.className = "status err"; return; }
     b.disabled = true; b.innerText = '🤖 Robot tekshiruvi...'; s.innerText = ''; s.className = '';
     try {
@@ -1329,6 +1330,12 @@ window.addEventListener('DOMContentLoaded', function () {
       var d = await r.json();
       if (d.success && d.token) {
         saveToken(d.token);
+        // Brauzerga parolni bitta 'admin' yozuvi bilan saqlashni taklif qilamiz (Chrome, Edge)
+        try {
+          if (window.PasswordCredential && navigator.credentials && navigator.credentials.store) {
+            navigator.credentials.store(new PasswordCredential({ id: 'admin', password: pwd, name: 'MaxiMarket Admin' })).catch(function () {});
+          }
+        } catch (e) {}
         document.getElementById('password-input').value = '';
         document.getElementById('password-input').type = 'password';
         document.getElementById('eye-btn').innerText = '👁';

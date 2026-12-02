@@ -264,13 +264,17 @@ button.small{width:auto;padding:6px 10px;margin:0;font-size:12px}
 <!-- LOGIN -->
 <div id="login-section" class="section">
   <h2>🔑 Kirish</h2>
-  <label>Admin paroli</label>
+  <!-- Brauzer parolni bitta "admin" yozuvi bilan eslab qolsin (oldin login maydoni yo'q edi va Chrome raqamli maydonlarni login deb saqlardi) -->
+  <form id="login-form" autocomplete="on">
+  <input type="text" id="login-username" name="username" autocomplete="username" value="admin" readonly tabindex="-1" aria-hidden="true" style="display:none">
+  <label for="password-input">Admin paroli</label>
   <div class="password-box">
-    <input type="password" id="password-input" placeholder="Parolni kiriting">
+    <input type="password" id="password-input" name="password" autocomplete="current-password" placeholder="Parolni kiriting">
     <button type="button" class="eye-btn" id="eye-btn">👁</button>
   </div>
   <div class="robot-note">🤖 Robot emasligingiz kirishda avtomatik tekshiriladi</div>
-  <button id="login-btn">Kirish</button>
+  <button type="submit" id="login-btn">Kirish</button>
+  </form>
   <div id="login-status" class="status"></div>
 </div>
 
@@ -292,12 +296,12 @@ button.small{width:auto;padding:6px 10px;margin:0;font-size:12px}
       </div>
       <div class="partner-pane" id="pp-100k">
         <label>🏷 100k.uz oqim ID</label>
-        <input type="text" id="p-oqim" placeholder="Masalan: 713182" inputmode="numeric" data-input="updatePartnerDots">
+        <input type="text" id="p-oqim" placeholder="Masalan: 713182" inputmode="numeric" data-input="updatePartnerDots" autocomplete="off">
         <div class="info-note">💡 100k.uz admin panel → "Oqim" bo'limidan oling</div>
       </div>
       <div class="partner-pane hidden" id="pp-inbaza">
         <label>📦 Inbaza mahsulot ID (offer_id)</label>
-        <input type="text" id="p-inbaza" placeholder="Masalan: 42" inputmode="numeric" data-input="updatePartnerDots">
+        <input type="text" id="p-inbaza" placeholder="Masalan: 42" inputmode="numeric" data-input="updatePartnerDots" autocomplete="off">
         <label>🔑 Inbaza oqim kaliti</label>
         <input type="text" id="p-inbaza-stream" placeholder="inbaza → Sizning faol oqimlaringiz → Oqim kaliti" autocomplete="off">
         <div class="info-note">💡 Ikkalasi inbaza.uz → "Sizning faol oqimlaringiz" jadvalida: <b>offer_id</b> va <b>Oqim kaliti</b>.</div>
@@ -310,19 +314,19 @@ button.small{width:auto;padding:6px 10px;margin:0;font-size:12px}
       <div class="info-note">✅ belgisi qo'yilgan hamkorlarning hammasiga buyurtma yuboriladi. Keraksizini bo'sh qoldiring.</div>
 
       <label>Mahsulot nomi *</label>
-      <input type="text" id="p-title" placeholder="Mahsulot nomi">
+      <input type="text" id="p-title" placeholder="Mahsulot nomi" autocomplete="off">
 
       <label>Tavsif</label>
       <textarea id="p-description" rows="4" placeholder="Har bir xususiyatni yangi qatorda"></textarea>
 
       <label>Asl narxi (so'm) *</label>
-      <input type="number" id="p-price" placeholder="199000" inputmode="numeric">
+      <input type="number" id="p-price" placeholder="199000" inputmode="numeric" autocomplete="off">
 
       <label>Chegirma narxi (so'm) *</label>
-      <input type="number" id="p-discount" placeholder="99000" inputmode="numeric">
+      <input type="number" id="p-discount" placeholder="99000" inputmode="numeric" autocomplete="off">
 
       <label>Ombordagi soni (dona)</label>
-      <input type="number" id="p-stock" placeholder="10" inputmode="numeric">
+      <input type="number" id="p-stock" placeholder="10" inputmode="numeric" autocomplete="off">
 
       <label>🏷 Turkum, o'lcham va rang</label>
       <div class="partner-tabs">
@@ -369,7 +373,7 @@ button.small{width:auto;padding:6px 10px;margin:0;font-size:12px}
 
       <div class="products-search">
         <span class="products-search-icon">🔍</span>
-        <input type="text" id="products-search-input" placeholder="Mahsulot qidirish..." data-input="searchProducts">
+        <input type="text" id="products-search-input" placeholder="Mahsulot qidirish..." data-input="searchProducts" autocomplete="off">
         <button class="products-search-clear" id="products-search-clear" data-click="clearProductsSearch" style="display:none">✕</button>
       </div>
 
@@ -481,7 +485,7 @@ button.small{width:auto;padding:6px 10px;margin:0;font-size:12px}
       <input type="date" id="orders-date-picker" data-change="onDatePick" style="margin-bottom:8px">
       <div class="products-search">
         <span class="products-search-icon">🔍</span>
-        <input type="text" id="orders-search-input" placeholder="Ism, telefon, mahsulot..." data-input="searchOrdersDebounced">
+        <input type="text" id="orders-search-input" placeholder="Ism, telefon, mahsulot..." data-input="searchOrdersDebounced" autocomplete="off">
         <button class="products-search-clear" id="orders-search-clear" data-click="clearOrdersSearch" style="display:none">✕</button>
       </div>
       <div class="orders-summary">
@@ -514,7 +518,7 @@ button.small{width:auto;padding:6px 10px;margin:0;font-size:12px}
       <h2>📢 Obunachilarga xabar</h2>
       <div class="products-search" style="margin-bottom:8px">
         <span class="products-search-icon">🔍</span>
-        <input type="text" id="user-search-input" placeholder="Ism, username yoki ID..." data-input="searchUsersDebounced">
+        <input type="text" id="user-search-input" placeholder="Ism, username yoki ID..." data-input="searchUsersDebounced" autocomplete="off">
         <button class="products-search-clear" id="user-search-clear" data-click="clearUserSearch" style="display:none">✕</button>
       </div>
       <div class="user-actions">
@@ -586,9 +590,9 @@ button.small{width:auto;padding:6px 10px;margin:0;font-size:12px}
       <p class="conn-help">Hodim Kontentchi botga (<b>@MaxiMarket_albot</b>) /start yuborsa, bot unga Telegram ID raqamini ko'rsatadi. Shu raqamni shu yerga kiriting va vazifasini belgilang. Asosiy botning admin paneli faqat sizda qoladi.</p>
       <div id="team-list">⏳ Yuklanmoqda...</div>
       <label>Telegram ID</label>
-      <input type="text" id="team-id" inputmode="numeric" placeholder="Masalan: 123456789" maxlength="15">
+      <input type="text" id="team-id" inputmode="numeric" placeholder="Masalan: 123456789" maxlength="15" autocomplete="off">
       <label>Ismi</label>
-      <input type="text" id="team-name" placeholder="Masalan: Ali (video)" maxlength="60">
+      <input type="text" id="team-name" placeholder="Masalan: Ali (video)" maxlength="60" autocomplete="off">
       <div id="team-roles"></div>
       <button class="small success" data-click="addTeamMember">➕ Qo'shish</button>
       <div id="team-status" class="status"></div>
@@ -664,6 +668,6 @@ button.small{width:auto;padding:6px 10px;margin:0;font-size:12px}
 </div>
 
 <script src="admin-events.js?v=20261113"></script>
-<script src="admin-app.js?v=20261114"></script>
+<script src="admin-app.js?v=20261202"></script>
 </body>
 </html>
