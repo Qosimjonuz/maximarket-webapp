@@ -9,21 +9,21 @@ const PLACEHOLDER_PIXEL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAE
 const isTelegram = !!(tg.initDataUnsafe && tg.initDataUnsafe.user);
 
 const CATEGORIES = [
-    { id: "elektronika", name: "Elektronika", emoji: "📱" },
-    { id: "kiyim", name: "Kiyim", emoji: "👕" },
-    { id: "poyabzallar", name: "Poyabzallar", emoji: "👟" },
-    { id: "aksessuarlar", name: "Aksessuarlar", emoji: "👜" },
-    { id: "parfyumeriya", name: "Parfyumeriya", emoji: "🌸" },
-    { id: "gozallik", name: "Go'zallik", emoji: "💄" },
-    { id: "maishiy", name: "Maishiy texnika", emoji: "🏠" },
-    { id: "salomatlik", name: "Salomatlik", emoji: "❤️" },
-    { id: "bolalar", name: "Bolalar", emoji: "🧸" },
-    { id: "sport", name: "Sport", emoji: "⚽" },
-    { id: "kitoblar", name: "Kitoblar", emoji: "📚" },
-    { id: "avto", name: "Avto", emoji: "🚗" },
-    { id: "uy", name: "Uy uchun", emoji: "🏡" },
-    { id: "sovga", name: "Sovg'alar", emoji: "🎁" },
-    { id: "boshqa", name: "Boshqa", emoji: "📦" }
+    { id: "elektronika", name: "Elektronika" },
+    { id: "kiyim", name: "Kiyim" },
+    { id: "poyabzallar", name: "Poyabzallar" },
+    { id: "aksessuarlar", name: "Aksessuarlar" },
+    { id: "parfyumeriya", name: "Parfyumeriya" },
+    { id: "gozallik", name: "Go'zallik" },
+    { id: "maishiy", name: "Maishiy texnika" },
+    { id: "salomatlik", name: "Salomatlik" },
+    { id: "bolalar", name: "Bolalar" },
+    { id: "sport", name: "Sport" },
+    { id: "kitoblar", name: "Kitoblar" },
+    { id: "avto", name: "Avto" },
+    { id: "uy", name: "Uy uchun" },
+    { id: "sovga", name: "Sovg'alar" },
+    { id: "boshqa", name: "Boshqa" }
 ];
 
 const COLORS = [
@@ -46,6 +46,7 @@ const COLORS = [
 ];
 
 const banners = [
+    { image: "media/banner-yangi.webp" },
     { image: "https://i.ibb.co/SCt3rvf/file-00000000bccc821081db3f3c75491931.png" },
     { image: "https://i.ibb.co/KpmBYqtQ/file-000000002af88210b08be720dc738edd.png" },
     { image: "https://i.ibb.co/QVPj1Pn/file-0000000009a0820da87ac5c4a57dbabb.png" },
@@ -154,10 +155,28 @@ function initModalSwipe() {
 
 
 // ==================== YASHIL HOSHIYA ====================
+// Mavsumiy chegirmalar: qish va Yangi yilga mos, chegirmali mahsulotlar (yozgilari chiqmaydi)
+const SEASON_WORDS = ['yangi yil', 'qorbobo', 'archa', 'proyektor', 'planetarium', 'girlyanda', 'sovg', 'ayiqcha', "o'yinchoq", 'o‘yinchoq', 'chodir', 'termo', 'isitgich', 'qish', 'issiq'];
+const SUMMER_WORDS = ['ventilyator', 'sovutgich', 'konditsioner', 'yozgi', 'plyaj', 'shlang'];
+function isSeasonal(p) {
+    const t = (p.title || '').toLowerCase();
+    if (SUMMER_WORDS.some(w => t.includes(w))) return false;
+    const cats = p.categories || [];
+    if (cats.includes('sovga') || cats.includes('bolalar')) return true;
+    return SEASON_WORDS.some(w => t.includes(w));
+}
 function pickFeaturedProducts() {
     if (products.length === 0) { featuredProducts = []; return; }
-    const shuffled = [...products].sort(() => Math.random() - 0.5);
-    featuredProducts = shuffled.slice(0, Math.min(FEATURED_COUNT, shuffled.length));
+    const hasDisc = p => p.price > 0 && p.discount_price > 0 && p.discount_price < p.price;
+    const pct = p => 1 - p.discount_price / p.price;
+    const season = products.filter(p => hasDisc(p) && isSeasonal(p)).sort(() => Math.random() - 0.5);
+    let pool = season;
+    if (pool.length < FEATURED_COUNT) {
+        const rest = products.filter(p => hasDisc(p) && !isSeasonal(p) && !SUMMER_WORDS.some(w => (p.title || '').toLowerCase().includes(w)))
+            .sort((x, y) => pct(y) - pct(x));
+        pool = pool.concat(rest);
+    }
+    featuredProducts = pool.slice(0, Math.min(FEATURED_COUNT, pool.length));
 }
 
 
@@ -358,20 +377,26 @@ function unent(s) {
 }
 
 // ==================== KATEGORIYALAR ====================
+const CAT_ICONS = {
+    all: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+    ny: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18M12 8C9 8 8 4 10.5 4 12 4 12 8 12 8zm0 0c3 0 4-4 1.5-4C12 4 12 8 12 8z"/></svg>'
+};
+// Kategoriya rasmlari: media/kategoriya/kat-<id>.webp (nom rasmning o'zida yozilgan)
 function renderCategories() {
     const scroll = document.getElementById('categories-scroll');
-    let html = `<button class="category-btn ${activeCategory === 'all' ? 'active' : ''}" data-act="category" data-v="all">
-        <span class="cat-emoji">🌐</span><span class="cat-name">Barchasi</span>
+    let html = `<button class="category-btn cat-text ${activeCategory === 'all' ? 'active' : ''}" data-act="category" data-v="all">
+        ${CAT_ICONS.all}<span class="cat-name">Barchasi</span>
     </button>`;
     const nyCats = (window.MMNY && window.MMNY.categories) || [];
     nyCats.forEach(cat => {
-        html += `<button class="category-btn ny-cat ${activeCategory === cat.id ? 'active' : ''}" data-act="category" data-v="${cat.id}">
-            <span class="cat-emoji">${cat.emoji}</span><span class="cat-name">${cat.name}</span>
+        html += `<button class="category-btn cat-text ny-cat ${activeCategory === cat.id ? 'active' : ''}" data-act="category" data-v="${cat.id}">
+            ${CAT_ICONS[cat.id] || CAT_ICONS.gift}<span class="cat-name">${cat.name}</span>
         </button>`;
     });
     CATEGORIES.forEach(cat => {
-        html += `<button class="category-btn ${activeCategory === cat.id ? 'active' : ''}" data-act="category" data-v="${cat.id}">
-            <span class="cat-emoji">${cat.emoji}</span><span class="cat-name">${cat.name}</span>
+        html += `<button class="category-btn cat-img ${activeCategory === cat.id ? 'active' : ''}" data-act="category" data-v="${cat.id}" aria-label="${cat.name}">
+            <img src="media/kategoriya/kat-${cat.id}.webp" alt="${cat.name}" width="76" height="81" loading="lazy" decoding="async">
         </button>`;
     });
     scroll.innerHTML = html;
@@ -455,16 +480,17 @@ async function loadProducts() {
         products = data.products || [];
         filteredProducts = [...products];
         if (products.length === 0) {
-            container.innerHTML = '<p class="loading">📦 Hozircha mahsulotlar yo\'q</p>';
+            container.innerHTML = '<p class="loading">Hozircha mahsulotlar yo\'q</p>';
             return;
         }
         pickFeaturedProducts();
         shuffleProducts();
         resetLoadMore();
         renderProducts();
+        loadTopIds();
         openProductFromUrl();
     } catch (error) {
-        container.innerHTML = '<p class="loading">❌ Xatolik. Qayta urinib ko\'ring.</p>';
+        container.innerHTML = '<p class="loading">Xatolik. Qayta urinib ko\'ring.</p>';
     }
 }
 
@@ -546,7 +572,7 @@ function buildProductCard(p) {
                 class="product-img"
             >
             ${discountPercent > 0 ? `<div class="discount-badge-h">-${discountPercent}%</div>` : ''}
-            ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">🎁 Sovg\'aga zo\'r</div>' : ''}
+            ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">Sovg\'aga zo\'r</div>' : ''}
         </div>
         <div class="product-title-h">${escapeHtml(ptitle(p).substring(0, 40))}</div>
         ${colorsHtml}
@@ -554,7 +580,7 @@ function buildProductCard(p) {
             ${p.price > p.discount_price ? `<span class="old-price-h">${p.price.toLocaleString()}</span>` : ''}
             <span class="new-price-h">${(p.discount_price || 0).toLocaleString()} so'm</span>
         </div>
-        <button class="buy-btn-h" data-buy="${productId}">🛒 Sotib olish</button>
+        <button class="buy-btn-h" data-buy="${productId}">Sotib olish</button>
     </div>`;
 }
 
@@ -579,7 +605,7 @@ function buildBigProductCard(p) {
                 class="product-img"
             >
             ${discountPercent > 0 ? `<div class="discount-badge-h">-${discountPercent}%</div>` : ''}
-            ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">🎁 Sovg\'aga zo\'r</div>' : ''}
+            ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">Sovg\'aga zo\'r</div>' : ''}
         </div>
         <div class="big-product-body">
             <div class="big-product-title">${escapeHtml(ptitle(p))}</div>
@@ -588,28 +614,101 @@ function buildBigProductCard(p) {
                 ${p.price > p.discount_price ? `<span class="big-old-price">${p.price.toLocaleString()} so'm</span>` : ''}
                 <span class="big-new-price">${(p.discount_price || 0).toLocaleString()} so'm</span>
             </div>
-            <button class="big-buy-btn" data-buy="${productId}">🛒 Sotib olish</button>
+            <button class="big-buy-btn" data-buy="${productId}">Sotib olish</button>
         </div>
     </div>`;
 }
 
 
+// ==================== BO'LIMLAR: ENG KO'P SOTILGANLAR, YANGI KELGANLAR, OXIRGI KO'RILGANLAR ====================
+let activeTab = 'top';
+let tabTouched = false;
+let topIds = [];
+const SEEN_KEY = 'mm_seen';
+const TABS = [['top', "Eng ko'p sotilganlar"], ['new', 'Yangi kelganlar'], ['seen', "Oxirgi ko'rilganlar"]];
+function seenIds() {
+    try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]').filter(x => /^[0-9a-f]{24}$/.test(x)); } catch (e) { return []; }
+}
+function rememberSeen(id) {
+    try {
+        const a = seenIds().filter(x => x !== String(id));
+        a.unshift(String(id));
+        localStorage.setItem(SEEN_KEY, JSON.stringify(a.slice(0, 12)));
+    } catch (e) {}
+}
+async function loadTopIds() {
+    try {
+        const r = await fetch(`${API_URL}/api/top_products`);
+        const d = await r.json();
+        topIds = (d.items || []).map(x => String(x.id));
+    } catch (e) { topIds = []; }
+    if (!tabTouched && topIds.length) activeTab = 'top';
+    refreshTabs();
+}
+function tabProducts(tab) {
+    const byId = id => products.find(p => String(p.id) === id);
+    if (tab === 'top') return topIds.map(byId).filter(Boolean).slice(0, 10);
+    if (tab === 'new') return [...products].sort((a, b) => (String(b.id) < String(a.id) ? -1 : 1)).slice(0, 10);
+    if (tab === 'seen') return seenIds().map(byId).filter(Boolean).slice(0, 10);
+    return [];
+}
+function buildTabsSection() {
+    if (!isLoopingFeed()) return '';
+    const avail = TABS.filter(t => tabProducts(t[0]).length);
+    if (!avail.length) return '';
+    if (!avail.some(t => t[0] === activeTab)) activeTab = avail[0][0];
+    const bar = avail.map(t => `<button type="button" class="tab-btn ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
+    const cards = tabProducts(activeTab).map(buildProductCard).join('');
+    return `<div class="tabs-section" id="tabs-section"><div class="tabs-bar">${bar}</div><div class="products-horizontal tabs-row">${cards}</div></div>`;
+}
+function refreshTabs() {
+    const el = document.getElementById('tabs-section');
+    if (!el) return;
+    el.outerHTML = buildTabsSection();
+    attachAllListeners();
+    initImageObserver();
+}
+function setTab(t) {
+    tabTouched = true;
+    activeTab = t;
+    refreshTabs();
+}
+const WHY_CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+function buildWhySection() {
+    if (!isLoopingFeed()) return '';
+    const items = ["Mahsulotni qo'lingizga olgach to'laysiz", "Butun O'zbekiston bo'ylab yetkazamiz", 'Yetkazish 1–4 kunda', 'Savollar uchun Telegram bot: @MaxiMarketUzbot'];
+    return `<div class="why-section"><div class="featured-header"><span class="featured-title">Nega MaxiMarket?</span></div><ul class="why-list">${items.map(t => `<li>${WHY_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`
+}
+
+// Videoda ko'ring: video ombori tayyor bo'lgach to'ldiriladi ({ src, poster, title, price }); bo'sh bo'lsa bo'lim ko'rinmaydi
+const VIDEOS = [];
+function buildVideoSection() {
+    if (!VIDEOS.length) return '';
+    const cards = VIDEOS.map(v => `
+        <div class="vid-card">
+            <video src="${escapeHtml(v.src)}" poster="${escapeHtml(v.poster || '')}" preload="none" playsinline controls></video>
+            <div class="vid-title">${escapeHtml(v.title || '')}</div>
+            ${v.price ? `<div class="vid-price">${escapeHtml(String(v.price))}</div>` : ''}
+        </div>`).join('');
+    return `<div class="video-section"><div class="featured-header"><span class="featured-title">Videoda ko'ring</span></div><div class="vid-row">${cards}</div></div>`;
+}
+
 // ==================== RENDER ====================
 function renderProducts() {
     const container = document.getElementById('products-container');
     if (filteredProducts.length === 0) {
-        container.innerHTML = '<p class="loading">🔍 Mahsulot topilmadi</p>';
+        container.innerHTML = '<p class="loading">Mahsulot topilmadi</p>';
         return;
     }
 
-    let html = '';
+    let html = buildTabsSection();
 
     if (featuredProducts.length > 0) {
         html += `
             <div class="featured-section">
                 <div class="featured-header">
-                    <span class="featured-icon">⭐</span>
-                    <span class="featured-title">Siz uchun sotuvga keltirdik</span>
+                    <span class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="8" cy="8" r="1.5"/></svg></span>
+                    <span class="featured-title">Mavsumiy chegirmalar</span>
                 </div>
                 <div class="products-horizontal" id="featured-scroll">
         `;
@@ -620,6 +719,8 @@ function renderProducts() {
         `;
     }
 
+    html += buildWhySection();
+    html += buildVideoSection();
     html += '<div class="products-grid" id="main-grid"></div>';
     html += '<div class="load-more-container" id="load-more-container"></div>';
 
@@ -756,12 +857,12 @@ function updateLoadMoreButton() {
     if (remaining > 0) {
         container.innerHTML = `
             <button class="load-more-btn" data-act="load-more">
-                <span class="load-more-icon">⬇️</span>
+                <span class="load-more-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 13l6 6 6-6"/></svg></span>
                 <span>${isLoopingFeed() ? "Yana ko'rish" : `Yana ko'rish (${remaining} ta qoldi)`}</span>
             </button>
         `;
     } else {
-        container.innerHTML = isLoopingFeed() ? '' : `<p class="all-shown">✅ Barcha mahsulotlar ko'rsatildi</p>`;
+        container.innerHTML = isLoopingFeed() ? '' : `<p class="all-shown">Barcha mahsulotlar ko'rsatildi</p>`;
     }
 }
 
@@ -800,6 +901,7 @@ function formatDescription(text) {
 async function openModal(id) {
     currentProduct = products.find(p => String(p.id) === String(id));
     if (!currentProduct) return;
+    rememberSeen(id);
 
     orderOpenedAt = Date.now();
     activeModal = 'order';
@@ -1069,11 +1171,11 @@ async function submitOrder(event) {
     const statusEl = document.getElementById('order-status');
     const submitBtn = document.querySelector('.order-submit-btn');
 
-    if (!name || name.length < 4) { statusEl.innerText = "❌ Ism kamida 4 harf!"; statusEl.className = "status err"; return; }
+    if (!name || name.length < 4) { statusEl.innerText = "Ism kamida 4 harf!"; statusEl.className = "status err"; return; }
     const phoneDigits = phone.replace(/\D/g, '');
-    if (phoneDigits.length < 12) { statusEl.innerText = "❌ Telefon to'liq emas!"; statusEl.className = "status err"; return; }
-    if (currentProduct.sizes && currentProduct.sizes.length > 0 && !selectedSize) { statusEl.innerText = "❌ O'lchamni tanlang!"; statusEl.className = "status err"; return; }
-    if (currentProduct.colors && currentProduct.colors.length > 0 && !selectedColor) { statusEl.innerText = "❌ Rangni tanlang!"; statusEl.className = "status err"; return; }
+    if (phoneDigits.length < 12) { statusEl.innerText = "Telefon to'liq emas!"; statusEl.className = "status err"; return; }
+    if (currentProduct.sizes && currentProduct.sizes.length > 0 && !selectedSize) { statusEl.innerText = "O'lchamni tanlang!"; statusEl.className = "status err"; return; }
+    if (currentProduct.colors && currentProduct.colors.length > 0 && !selectedColor) { statusEl.innerText = "Rangni tanlang!"; statusEl.className = "status err"; return; }
     trackFunnel('InitiateCheckout', 'ic');
 
     let colorName = "";
@@ -1099,7 +1201,7 @@ async function submitOrder(event) {
     if (isTelegram) {
         tg.sendData(JSON.stringify({ action: 'order', ...orderData }));
         trackLead();
-        statusEl.innerText = "✅ Buyurtmangiz qabul qilindi!";
+        statusEl.innerText = "Buyurtmangiz qabul qilindi!";
         statusEl.className = "status ok";
         setTimeout(() => {
             if (window.MMNY && window.MMNY.active) window.MMNY.celebrate();
@@ -1117,7 +1219,7 @@ async function submitOrder(event) {
             const data = await res.json();
             if (data.success) {
                 trackLead();
-                statusEl.innerText = "✅ Buyurtmangiz qabul qilindi!";
+                statusEl.innerText = "Buyurtmangiz qabul qilindi!";
                 statusEl.className = "status ok";
                 setTimeout(() => {
                     if (window.MMNY && window.MMNY.active) window.MMNY.celebrate();
@@ -1125,11 +1227,11 @@ async function submitOrder(event) {
                     closeModal();
                 }, 500);
             } else {
-                statusEl.innerText = "❌ " + (data.error || "Xatolik");
+                statusEl.innerText = "" + (data.error || "Xatolik");
                 statusEl.className = "status err";
             }
         } catch (e) {
-            statusEl.innerText = "❌ Tarmoq xatosi";
+            statusEl.innerText = "Tarmoq xatosi";
             statusEl.className = "status err";
         } finally {
             if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = 'Tasdiqlash'; }
@@ -1166,6 +1268,7 @@ document.addEventListener('click', function(e) {
     switch (el.getAttribute('data-act')) {
         case 'banner-go': goToBanner(parseInt(v, 10)); break;
         case 'category': setCategory(v); break;
+        case 'tab': setTab(v); break;
         case 'search-clear': clearSearch(); break;
         case 'slide-prev': slideImage(-1); break;
         case 'slide-next': slideImage(1); break;

@@ -37,9 +37,9 @@
 
     // app.js uchun: virtual turkumlar (Yangi yil sovg'alari va byudjet bo'yicha)
     var CATS = [
-        { id: 'ny', emoji: '🎄', name: 'Yangi yil sovg‘alari', test: isGift },
-        { id: 'ny100', emoji: '🎁', name: '100 minggacha', test: function (p) { var v = priceOf(p); return v > 0 && v <= 100000; } },
-        { id: 'ny200', emoji: '🎁', name: '200 minggacha', test: function (p) { var v = priceOf(p); return v > 0 && v <= 200000; } }
+        { id: 'ny', name: 'Yangi yil sovg‘alari', test: isGift },
+        { id: 'ny100', name: '100 minggacha', test: function (p) { var v = priceOf(p); return v > 0 && v <= 100000; } },
+        { id: 'ny200', name: '200 minggacha', test: function (p) { var v = priceOf(p); return v > 0 && v <= 200000; } }
     ];
 
     function categoryTest(id) {
@@ -54,7 +54,7 @@
         box.setAttribute('aria-hidden', 'true');
         var n = window.innerWidth < 500 ? 16 : 24;
         for (var i = 0; i < n; i++) {
-            var f = el('span', 'ny-flake', '❄');
+            var f = el('span', 'ny-flake', '');
             var size = 8 + Math.random() * 10;
             f.style.left = (Math.random() * 100).toFixed(2) + '%';
             f.style.fontSize = size.toFixed(1) + 'px';
@@ -92,22 +92,6 @@
         left.insertBefore(h, left.firstChild);
     }
 
-    function garland() {
-        var header = document.querySelector('.app-header');
-        if (!header) return;
-        var g = el('div', 'ny-garland');
-        g.setAttribute('aria-hidden', 'true');
-        var colors = ['#ff3b30', '#ffcc00', '#34c759', '#0a84ff', '#ff2d92'];
-        for (var i = 0; i < 22; i++) {
-            var b = el('span', 'ny-bulb');
-            b.style.background = colors[i % colors.length];
-            b.style.color = colors[i % colors.length];
-            b.style.animationDelay = ((i % 5) * 0.35).toFixed(2) + 's';
-            g.appendChild(b);
-        }
-        header.parentNode.insertBefore(g, header.nextSibling);
-    }
-
     function two(n) { return (n < 10 ? '0' : '') + n; }
 
     function countdown() {
@@ -133,16 +117,16 @@
                 var d = Math.floor(s / 86400); s -= d * 86400;
                 var h = Math.floor(s / 3600); s -= h * 3600;
                 var m = Math.floor(s / 60); s -= m * 60;
-                label.textContent = '🎄 Yangi yilga qoldi:';
+                label.textContent = 'Yangi yilga qoldi:';
                 time.textContent = d + ' kun ' + two(h) + ':' + two(m) + ':' + two(s);
                 bar.classList.remove('ny-bar-done');
             } else {
-                label.textContent = '🎉 Yangi yilingiz bilan!';
+                label.textContent = 'Yangi yilingiz bilan!';
                 time.textContent = 'Bayram chegirmalari davom etmoqda';
                 bar.classList.add('ny-bar-done');
             }
             ship.textContent = t <= SHIP_CUTOFF
-                ? '🚚 Yangi yilgacha yetib kelishi uchun 27-dekabrgacha buyurtma bering (yetkazish 1–4 kun)'
+                ? 'Yangi yilgacha yetib kelishi uchun 27-dekabrgacha buyurtma bering (yetkazish 1–4 kun)'
                 : '';
             ship.style.display = ship.textContent ? '' : 'none';
         }
@@ -163,7 +147,7 @@
             c.style.animationDuration = (1.8 + Math.random() * 1.4).toFixed(2) + 's';
             box.appendChild(c);
         }
-        var msg = el('div', 'ny-toast', '🎄 Yangi yilingiz bilan! Buyurtmangiz qabul qilindi');
+        var msg = el('div', 'ny-toast', 'Yangi yilingiz bilan! Buyurtmangiz qabul qilindi');
         box.appendChild(msg);
         document.body.appendChild(box);
         setTimeout(function () { box.remove(); }, 4200);
@@ -171,7 +155,7 @@
 
     window.MMNY = {
         active: active,
-        categories: active ? CATS.map(function (c) { return { id: c.id, emoji: c.emoji, name: c.name }; }) : [],
+        categories: active ? CATS.map(function (c) { return { id: c.id, name: c.name }; }) : [],
         categoryTest: function (id) { return active ? categoryTest(id) : null; },
         isGift: function (p) { return active && !!p && (p.categories || []).indexOf('sovga') >= 0; },
         celebrate: celebrate
@@ -181,14 +165,13 @@
     function start() {
         document.documentElement.classList.add('ny-on');
         hat();
-        garland();
         countdown();
         snow();
         // 2-yanvar 23:59:59 da sahifa ochiq qolsa ham bezaklar yo'qoladi
         var left = END - Date.now();
         if (left > 0 && left < 2147483647) setTimeout(function () {
             document.documentElement.classList.remove('ny-on');
-            ['.ny-snow', '.ny-garland', '.ny-bar', '.ny-hat'].forEach(function (s) {
+            ['.ny-snow', '.ny-bar', '.ny-hat'].forEach(function (s) {
                 var e = document.querySelector(s); if (e) e.remove();
             });
         }, left + 1000);

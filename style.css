@@ -198,7 +198,7 @@ body::before {
 }
 .product-card-h:active { transform: scale(0.97); }
 
-/* ⭐ MAYDA KARTOCHKA — 25% BALANDROQ (204px → 255px) */
+/* MAYDA KARTOCHKA — 25% BALANDROQ (204px → 255px) */
 .product-image-h {
     position: relative;
     width: 100%;
@@ -376,7 +376,7 @@ body::before {
 }
 
 /* ============================================================ */
-/* ⭐ YASHIL HOSHIYA */
+/* YASHIL HOSHIYA */
 /* ============================================================ */
 
 .featured-section {
@@ -420,7 +420,7 @@ body::before {
 }
 
 /* ============================================================ */
-/* ⭐ KATTA KARTOCHKA — MODAL KABI KATTA (TO'LIQ EKRAN) */
+/* KATTA KARTOCHKA — MODAL KABI KATTA (TO'LIQ EKRAN) */
 /* ============================================================ */
 
 .big-product-card {
@@ -444,7 +444,7 @@ body::before {
     transform: scale(0.98);
 }
 
-/* ⭐ Rasm — balandligi kattaroq */
+/* Rasm — balandligi kattaroq */
 .big-product-image {
     position: relative;
     width: 100%;
@@ -494,7 +494,7 @@ body::before {
     border-radius: 8px;
 }
 
-/* ⭐ Matn qismi — kattaroq */
+/* Matn qismi — kattaroq */
 .big-product-body {
     padding: 18px 16px 16px;
     display: flex;
@@ -564,7 +564,7 @@ body::before {
 
 /* "TOP TAKLIF" belgisi */
 .big-product-card::before {
-    content: '🔥 TOP TAKLIF';
+    content: 'TOP TAKLIF';
     position: absolute;
     top: 14px;
     right: 14px;
@@ -580,7 +580,7 @@ body::before {
 }
 
 /* ============================================================ */
-/* ⭐ MOBIL EKRANLAR (kichik) */
+/* MOBIL EKRANLAR (kichik) */
 /* ============================================================ */
 
 @media (max-width: 360px) {
@@ -608,7 +608,7 @@ body::before {
 }
 
 /* ============================================================ */
-/* ⭐ KATTA EKRANLAR (kompyuter) */
+/* KATTA EKRANLAR (kompyuter) */
 /* ============================================================ */
 
 @media (min-width: 768px) {
@@ -653,7 +653,7 @@ body::before {
 }
 
 /* ============================================================ */
-/* ⭐ MODAL (BUYURTMA BERISH) — o'zgarmagan */
+/* MODAL (BUYURTMA BERISH) — o'zgarmagan */
 /* ============================================================ */
 
 .modal-overlay {
@@ -1032,7 +1032,7 @@ body::before {
     padding: 0;
 }
 /* ============================================================ */
-/* ⭐ KATTA KARTOCHKA — +30% BO'YGA */
+/* KATTA KARTOCHKA — +30% BO'YGA */
 /* ============================================================ */
 
 /* Mobil ekranlar uchun */
@@ -1095,7 +1095,7 @@ body::before {
 }
 
 /* ============================================================ */
-/* ⭐ KICHIK MOBIL EKRANLAR (360px dan kichik) */
+/* KICHIK MOBIL EKRANLAR (360px dan kichik) */
 /* ============================================================ */
 
 @media (max-width: 360px) {
@@ -1123,7 +1123,7 @@ body::before {
 }
 
 /* ============================================================ */
-/* ⭐ KATTA EKRANLAR (kompyuter, 768px+) */
+/* KATTA EKRANLAR (kompyuter, 768px+) */
 /* ============================================================ */
 
 @media (min-width: 768px) {
@@ -1171,7 +1171,7 @@ body::before {
 }
 
 /* ============================================================ */
-/* ⭐ JUDA KATTA EKRANLAR (1024px+) */
+/* JUDA KATTA EKRANLAR (1024px+) */
 /* ============================================================ */
 
 @media (min-width: 1024px) {
@@ -1187,12 +1187,12 @@ body::before {
     }
 }
 /* ============================================================ */
-/* ⭐ KOMPYUTER VERSIYA — KARTOCHKA VA BANNER TUZATISH */
+/* KOMPYUTER VERSIYA — KARTOCHKA VA BANNER TUZATISH */
 /* ============================================================ */
 
 @media (min-width: 768px) {
 
-    /* ⭐ BANNER — kattaroq va chiroyli */
+    /* BANNER — kattaroq va chiroyli */
     .banner-carousel {
         width: calc(100% - 40px) !important;
         max-width: 1200px !important;
@@ -1215,7 +1215,7 @@ body::before {
         margin: 0 5px !important;
     }
 
-    /* ⭐ MAHSULOT KARTOCHKALARI — 4 ustun, ixcham */
+    /* MAHSULOT KARTOCHKALARI — 4 ustun, ixcham */
     .products-grid {
         display: grid !important;
         grid-template-columns: repeat(4, 1fr) !important;
@@ -1277,7 +1277,7 @@ body::before {
     }
 }
 
-/* ⭐ JUDA KATTA EKRANLAR */
+/* JUDA KATTA EKRANLAR */
 @media (min-width: 1400px) {
     .products-grid {
         grid-template-columns: repeat(5, 1fr) !important;
@@ -1455,3 +1455,43 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
     .lang-btn { padding: 0 6px; }
 }
 @media (max-width: 330px) { .brand-text { display: none; } }
+
+/* ============ SIYOHRANG HOSHIYA (egasi, 2026-12-03): rasm, belgi va kategoriya tugmalari ============ */
+:root { --siyoh: #5b3fd0; }
+.banner-carousel { border: 2px solid var(--siyoh); box-sizing: border-box; height: auto; aspect-ratio: 1724 / 912; }
+.logo-img, .loc-btn, .lang-btn, .profile-btn { border: 2px solid var(--siyoh); box-sizing: border-box; }
+.product-image-h { border: 2px solid var(--siyoh); box-sizing: border-box; }
+.category-btn { border: 2px solid var(--siyoh); box-sizing: border-box; }
+.category-btn.active { border-color: var(--siyoh); background: #ede9ff; box-shadow: 0 0 0 2px #cfc4ff; }
+.category-btn.cat-img { padding: 0; min-width: 0; width: 80px; height: 85px; border-radius: 14px; overflow: hidden; }
+.category-btn.cat-img img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.category-btn.cat-text { width: 80px; height: 85px; min-width: 0; border-radius: 14px; justify-content: center; color: var(--siyoh); }
+.category-btn.cat-text .cat-name { font-size: 11px; font-weight: 700; white-space: normal; text-align: center; line-height: 1.15; }
+.categories-scroll { padding-top: 4px; }
+.featured-section { border-color: var(--siyoh); background: linear-gradient(180deg, #f3f0ff 0%, #ffffff 100%); box-shadow: 0 4px 16px rgba(91, 63, 208, 0.15); }
+.featured-header { border-bottom-color: #c9bdf5; }
+.featured-title, .featured-icon { color: var(--siyoh); }
+.featured-icon { display: inline-flex; animation: none; }
+.search-icon, .bottom-icon, .stat-icon, .load-more-icon { display: inline-flex; align-items: center; }
+.ny-flake { width: 0.55em; height: 0.55em; border-radius: 50%; background: #fff; box-shadow: 0 0 3px rgba(80, 120, 200, 0.6); }
+/* Videoda ko'ring */
+.video-section { border: 2px solid var(--siyoh); border-radius: 16px; padding: 10px 8px; margin-bottom: 16px; background: #fff; }
+.vid-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+.vid-card { flex: 0 0 160px; }
+.vid-card video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; border: 2px solid var(--siyoh); background: #000; box-sizing: border-box; }
+.vid-title { font-size: 12px; font-weight: 700; margin-top: 4px; }
+.vid-price { font-size: 13px; font-weight: 800; color: #e53935; }
+
+/* Bo'limlar (tablar), Nega MaxiMarket, manzil chipi, operator tugmasi */
+.tabs-section { margin-bottom: 14px; }
+.tabs-bar { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex-shrink: 0; border: 2px solid var(--siyoh); background: #fff; color: var(--siyoh); font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 18px; cursor: pointer; }
+.tab-btn.active { background: var(--siyoh); color: #fff; }
+.why-section { border: 2px solid var(--siyoh); border-radius: 16px; padding: 12px 10px; margin-bottom: 16px; background: #fff; }
+.why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.why-list li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #223; }
+.why-list svg { flex-shrink: 0; color: #16a34a; }
+.loc-btn { width: auto; max-width: 126px; padding: 0 10px; gap: 4px; }
+.loc-label { font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tg-fab { position: fixed; right: 14px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%; background: #229ed9; color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid var(--siyoh); box-sizing: border-box; box-shadow: 0 6px 16px rgba(0,0,0,.25); z-index: 40; }

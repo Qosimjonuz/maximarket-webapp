@@ -7,7 +7,7 @@ const { launch } = require('./pw');
 
 const ROOT = path.join(__dirname, '..', '..');
 const API = 'https://maximarketbot-production.up.railway.app';
-const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png',
+const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp',
   '.json': 'application/json', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
 
 function serve() {
@@ -178,7 +178,7 @@ async function testNewYear(browser, base) {
     await p.waitForSelector('.product-card-h, .big-product-card', { timeout: 10000 });
     const r = await p.evaluate(() => ({
       on: document.documentElement.classList.contains('ny-on'),
-      hat: !!document.querySelector('.ny-hat'), garland: !!document.querySelector('.ny-garland'),
+      hat: !!document.querySelector('.ny-hat'),
       snow: document.querySelectorAll('.ny-flake').length, bar: (document.querySelector('.ny-bar') || {}).textContent || '',
       cats: [...document.querySelectorAll('.category-btn.ny-cat')].map((b) => b.dataset.v),
     }));
@@ -186,7 +186,7 @@ async function testNewYear(browser, base) {
     return { p, r };
   };
   let { p, r } = await run('2026-12-15T07:00:00Z');
-  assert.ok(r.on && r.hat && r.garland && r.snow > 0, 'dekabrda bezaklar bo\'lishi kerak');
+  assert.ok(r.on && r.hat && r.snow > 0, 'dekabrda bezaklar bo\'lishi kerak');
   assert.ok(/Yangi yilga qoldi:\s*16 kun/.test(r.bar), 'taymer 31-dekabrgacha: ' + r.bar);
   assert.ok(/27-dekabrgacha/.test(r.bar), 'yetkazib berish eslatmasi');
   assert.deepStrictEqual(r.cats, ['ny', 'ny100', 'ny200']);
@@ -199,7 +199,7 @@ async function testNewYear(browser, base) {
   assert.ok(r.on && /Yangi yilingiz bilan/.test(r.bar), '2-yanvar kechqurun hali bor, bayram tabrigi');
   await p.close();
   ({ p, r } = await run('2027-01-02T19:00:01Z'));
-  assert.ok(!r.on && !r.hat && !r.garland && r.snow === 0 && !r.bar && r.cats.length === 0, '3-yanvar 00:00 da hammasi o\'chgan');
+  assert.ok(!r.on && !r.hat && r.snow === 0 && !r.bar && r.cats.length === 0, '3-yanvar 00:00 da hammasi o\'chgan');
   await p.close();
   console.log('✓ Yangi yil: bezaklar, 31-dekabr taymeri, byudjet filtri, 2-yanvar 23:59 da o\'chadi');
 }
@@ -217,7 +217,7 @@ async function testLang(browser, base) {
     all: document.querySelector('.category-btn[data-v="all"] .cat-name').textContent,
     buy: document.querySelector('.buy-btn-h').textContent.trim(),
   }));
-  assert.deepStrictEqual(r, { lang: 'ru', code: 'RU', ph: 'Поиск товаров...', all: 'Все', buy: '🛒 Купить' }, JSON.stringify(r));
+  assert.deepStrictEqual(r, { lang: 'ru', code: 'RU', ph: 'Поиск товаров...', all: 'Все', buy: 'Купить' }, JSON.stringify(r));
   const titles = await p.$$eval('.product-title-h', (x) => x.map((e) => e.textContent));
   assert.ok(titles.length && titles.every((t) => /^Товар <b>\d$/.test(t)), 'mahsulot nomi rus tilida va xavfsiz: ' + titles);
   assert.strictEqual(await p.$$eval('.product-title-h b', (x) => x.length), 0, 'nomdagi HTML ishlamasligi kerak');
