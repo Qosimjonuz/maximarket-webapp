@@ -92,22 +92,6 @@
         left.insertBefore(h, left.firstChild);
     }
 
-    function garland() {
-        var header = document.querySelector('.app-header');
-        if (!header) return;
-        var g = el('div', 'ny-garland');
-        g.setAttribute('aria-hidden', 'true');
-        var colors = ['#ff3b30', '#ffcc00', '#34c759', '#0a84ff', '#ff2d92'];
-        for (var i = 0; i < 22; i++) {
-            var b = el('span', 'ny-bulb');
-            b.style.background = colors[i % colors.length];
-            b.style.color = colors[i % colors.length];
-            b.style.animationDelay = ((i % 5) * 0.35).toFixed(2) + 's';
-            g.appendChild(b);
-        }
-        header.parentNode.insertBefore(g, header.nextSibling);
-    }
-
     function two(n) { return (n < 10 ? '0' : '') + n; }
 
     function countdown() {
@@ -181,14 +165,13 @@
     function start() {
         document.documentElement.classList.add('ny-on');
         hat();
-        garland();
         countdown();
         snow();
         // 2-yanvar 23:59:59 da sahifa ochiq qolsa ham bezaklar yo'qoladi
         var left = END - Date.now();
         if (left > 0 && left < 2147483647) setTimeout(function () {
             document.documentElement.classList.remove('ny-on');
-            ['.ny-snow', '.ny-garland', '.ny-bar', '.ny-hat'].forEach(function (s) {
+            ['.ny-snow', '.ny-bar', '.ny-hat'].forEach(function (s) {
                 var e = document.querySelector(s); if (e) e.remove();
             });
         }, left + 1000);
