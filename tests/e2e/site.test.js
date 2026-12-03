@@ -214,10 +214,9 @@ async function testLang(browser, base) {
   const r = await p.evaluate(() => ({
     lang: document.documentElement.lang, code: document.querySelector('[data-lang-code]').textContent,
     ph: document.getElementById('search-input').placeholder,
-    all: document.querySelector('.category-btn[data-v="all"] .cat-name').textContent,
     buy: document.querySelector('.buy-btn-h').textContent.trim(),
   }));
-  assert.deepStrictEqual(r, { lang: 'ru', code: 'RU', ph: 'Поиск товаров...', all: 'Все', buy: 'Купить' }, JSON.stringify(r));
+  assert.deepStrictEqual(r, { lang: 'ru', code: 'RU', ph: 'Поиск товаров...', buy: 'Купить' }, JSON.stringify(r));
   const titles = await p.$$eval('.product-title-h', (x) => x.map((e) => e.textContent));
   assert.ok(titles.length && titles.every((t) => /^Товар <b>\d$/.test(t)), 'mahsulot nomi rus tilida va xavfsiz: ' + titles);
   assert.strictEqual(await p.$$eval('.product-title-h b', (x) => x.length), 0, 'nomdagi HTML ishlamasligi kerak');

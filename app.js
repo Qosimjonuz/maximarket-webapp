@@ -46,7 +46,7 @@ const COLORS = [
 ];
 
 const banners = [
-    { image: "media/banner-yangi.webp" },
+    { image: "media/banner-asosiy.webp" },
     { image: "https://i.ibb.co/SCt3rvf/file-00000000bccc821081db3f3c75491931.png" },
     { image: "https://i.ibb.co/KpmBYqtQ/file-000000002af88210b08be720dc738edd.png" },
     { image: "https://i.ibb.co/QVPj1Pn/file-0000000009a0820da87ac5c4a57dbabb.png" },
@@ -360,9 +360,12 @@ function escapeHtml(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 // Mahsulot nomi tanlangan tilda (bazada title_ru/title_en bo'lsa), bo'lmasa o'zbekcha
+function noEmoji(t) {
+    return String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, '').replace(/\s{2,}/g, ' ').trim();
+}
 function ptitle(p) {
     const l = window.MMLang && window.MMLang.lang;
-    return unent((p && l && l !== 'uz' && p['title_' + l]) || (p && p.title) || '');
+    return noEmoji(unent((p && l && l !== 'uz' && p['title_' + l]) || (p && p.title) || ''));
 }
 // Tavsif tanlangan tilda; serverda HTML-escape qilingan holda keladi (innerHTML uchun shunday qoladi)
 function pdesc(p) {
@@ -377,29 +380,14 @@ function unent(s) {
 }
 
 // ==================== KATEGORIYALAR ====================
-const CAT_ICONS = {
-    all: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
-    ny: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></svg>',
-    gift: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18M12 8C9 8 8 4 10.5 4 12 4 12 8 12 8zm0 0c3 0 4-4 1.5-4C12 4 12 8 12 8z"/></svg>'
-};
 // Kategoriya rasmlari: media/kategoriya/kat-<id>.webp (nom rasmning o'zida yozilgan)
 function renderCategories() {
     const scroll = document.getElementById('categories-scroll');
-    let html = `<button class="category-btn cat-text ${activeCategory === 'all' ? 'active' : ''}" data-act="category" data-v="all">
-        ${CAT_ICONS.all}<span class="cat-name">Barchasi</span>
-    </button>`;
     const nyCats = (window.MMNY && window.MMNY.categories) || [];
-    nyCats.forEach(cat => {
-        html += `<button class="category-btn cat-text ny-cat ${activeCategory === cat.id ? 'active' : ''}" data-act="category" data-v="${cat.id}">
-            ${CAT_ICONS[cat.id] || CAT_ICONS.gift}<span class="cat-name">${cat.name}</span>
-        </button>`;
-    });
-    CATEGORIES.forEach(cat => {
-        html += `<button class="category-btn cat-img ${activeCategory === cat.id ? 'active' : ''}" data-act="category" data-v="${cat.id}" aria-label="${cat.name}">
-            <img src="media/kategoriya/kat-${cat.id}.webp" alt="${cat.name}" width="76" height="81" loading="lazy" decoding="async">
-        </button>`;
-    });
-    scroll.innerHTML = html;
+    const list = [{ id: 'all', name: 'Barchasi' }].concat(nyCats, CATEGORIES);
+    scroll.innerHTML = list.map(cat => `<button class="category-btn cat-img${/^ny/.test(cat.id) ? ' ny-cat' : ''} ${activeCategory === cat.id ? 'active' : ''}" data-act="category" data-v="${cat.id}" aria-label="${escapeHtml(cat.name)}">
+        <img src="media/kategoriya/kat-${cat.id}.webp" alt="${escapeHtml(cat.name)}" width="76" height="91" loading="lazy" decoding="async">
+    </button>`).join('');
 }
 function setCategory(catId) {
     activeCategory = catId;
