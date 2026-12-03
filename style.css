@@ -84,7 +84,7 @@ body::before {
     position: relative;
     width: calc(100% - 24px);
     margin: 4px 12px 10px;
-    height: 130px;
+    height: 156px;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(0,0,0,0.2);
@@ -589,7 +589,7 @@ body::before {
     .product-image-h { height: 230px; }
     .buy-btn-h { font-size: 12px; padding: 8px; }
     .modal-img-wrap { height: 500px; }
-    .banner-carousel { height: 115px; }
+    .banner-carousel { height: 138px; }
     .brand-text { font-size: 17px; }
     .back-btn { font-size: 28px; width: 44px; height: 44px; }
     .header-spacer { width: 44px; }
@@ -1198,7 +1198,7 @@ body::before {
         max-width: 1200px !important;
         margin-left: auto !important;
         margin-right: auto !important;
-        height: 320px !important;
+        height: 384px !important;
         border-radius: 20px !important;
         box-shadow: 0 8px 32px rgba(0,0,0,0.18) !important;
         margin-bottom: 24px !important;
@@ -1458,12 +1458,12 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 
 /* ============ SIYOHRANG HOSHIYA (egasi, 2026-12-03): rasm, belgi va kategoriya tugmalari ============ */
 :root { --siyoh: #5b3fd0; }
-.banner-carousel { border: 2px solid var(--siyoh); box-sizing: border-box; height: auto; aspect-ratio: 1724 / 912; }
+.banner-carousel { border: 2px solid var(--siyoh); box-sizing: border-box; }
 .logo-img, .loc-btn, .lang-btn, .profile-btn { border: 2px solid var(--siyoh); box-sizing: border-box; }
 .product-image-h { border: 2px solid var(--siyoh); box-sizing: border-box; }
 .category-btn { border: 2px solid var(--siyoh); box-sizing: border-box; }
 .category-btn.active { border-color: var(--siyoh); background: #ede9ff; box-shadow: 0 0 0 2px #cfc4ff; }
-.category-btn.cat-img { padding: 0; min-width: 0; width: 80px; height: 85px; border-radius: 14px; overflow: hidden; }
+.category-btn.cat-img { padding: 0; min-width: 0; width: 80px; height: 95px; border-radius: 14px; overflow: hidden; }
 .category-btn.cat-img img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .category-btn.cat-text { width: 80px; height: 85px; min-width: 0; border-radius: 14px; justify-content: center; color: var(--siyoh); }
 .category-btn.cat-text .cat-name { font-size: 11px; font-weight: 700; white-space: normal; text-align: center; line-height: 1.15; }
@@ -1492,6 +1492,13 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .why-list li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #223; }
 .why-list svg { flex-shrink: 0; color: #16a34a; }
-.loc-btn { width: auto; max-width: 126px; padding: 0 10px; gap: 4px; }
-.loc-label { font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.loc-btn { width: auto; max-width: 122px; height: 38px; padding: 0 8px; gap: 3px; text-align: left; }
+.loc-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+.loc-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.loc-label { font-size: 11px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.loc-sub { overflow: hidden; text-overflow: ellipsis; font-size: 8px; font-weight: 600; opacity: .75; white-space: nowrap; }
+.brand-text { background: var(--siyoh); border-radius: 12px; padding: 3px 8px; font-size: 15px !important; letter-spacing: 0 !important; overflow: visible; text-overflow: clip; box-shadow: 0 2px 6px rgba(91,63,208,.35); }
+.brand-maxi, .brand-market { color: #fff; text-shadow: none; }
+.brand-market { color: #ffe27a; }
+.categories-scroll { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: max-content; row-gap: 8px; column-gap: 8px; }
 .tg-fab { position: fixed; right: 14px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%; background: #229ed9; color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid var(--siyoh); box-sizing: border-box; box-shadow: 0 6px 16px rgba(0,0,0,.25); z-index: 40; }
