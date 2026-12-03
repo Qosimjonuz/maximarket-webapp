@@ -1481,3 +1481,17 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .vid-card video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; border: 2px solid var(--siyoh); background: #000; box-sizing: border-box; }
 .vid-title { font-size: 12px; font-weight: 700; margin-top: 4px; }
 .vid-price { font-size: 13px; font-weight: 800; color: #e53935; }
+
+/* Bo'limlar (tablar), Nega MaxiMarket, manzil chipi, operator tugmasi */
+.tabs-section { margin-bottom: 14px; }
+.tabs-bar { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex-shrink: 0; border: 2px solid var(--siyoh); background: #fff; color: var(--siyoh); font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 18px; cursor: pointer; }
+.tab-btn.active { background: var(--siyoh); color: #fff; }
+.why-section { border: 2px solid var(--siyoh); border-radius: 16px; padding: 12px 10px; margin-bottom: 16px; background: #fff; }
+.why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.why-list li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #223; }
+.why-list svg { flex-shrink: 0; color: #16a34a; }
+.loc-btn { width: auto; max-width: 126px; padding: 0 10px; gap: 4px; }
+.loc-label { font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tg-fab { position: fixed; right: 14px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%; background: #229ed9; color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid var(--siyoh); box-sizing: border-box; box-shadow: 0 6px 16px rgba(0,0,0,.25); z-index: 40; }

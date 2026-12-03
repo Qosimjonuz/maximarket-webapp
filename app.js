@@ -487,6 +487,7 @@ async function loadProducts() {
         shuffleProducts();
         resetLoadMore();
         renderProducts();
+        loadTopIds();
         openProductFromUrl();
     } catch (error) {
         container.innerHTML = '<p class="loading">Xatolik. Qayta urinib ko\'ring.</p>';
@@ -619,6 +620,66 @@ function buildBigProductCard(p) {
 }
 
 
+// ==================== BO'LIMLAR: ENG KO'P SOTILGANLAR, YANGI KELGANLAR, OXIRGI KO'RILGANLAR ====================
+let activeTab = 'top';
+let tabTouched = false;
+let topIds = [];
+const SEEN_KEY = 'mm_seen';
+const TABS = [['top', "Eng ko'p sotilganlar"], ['new', 'Yangi kelganlar'], ['seen', "Oxirgi ko'rilganlar"]];
+function seenIds() {
+    try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]').filter(x => /^[0-9a-f]{24}$/.test(x)); } catch (e) { return []; }
+}
+function rememberSeen(id) {
+    try {
+        const a = seenIds().filter(x => x !== String(id));
+        a.unshift(String(id));
+        localStorage.setItem(SEEN_KEY, JSON.stringify(a.slice(0, 12)));
+    } catch (e) {}
+}
+async function loadTopIds() {
+    try {
+        const r = await fetch(`${API_URL}/api/top_products`);
+        const d = await r.json();
+        topIds = (d.items || []).map(x => String(x.id));
+    } catch (e) { topIds = []; }
+    if (!tabTouched && topIds.length) activeTab = 'top';
+    refreshTabs();
+}
+function tabProducts(tab) {
+    const byId = id => products.find(p => String(p.id) === id);
+    if (tab === 'top') return topIds.map(byId).filter(Boolean).slice(0, 10);
+    if (tab === 'new') return [...products].sort((a, b) => (String(b.id) < String(a.id) ? -1 : 1)).slice(0, 10);
+    if (tab === 'seen') return seenIds().map(byId).filter(Boolean).slice(0, 10);
+    return [];
+}
+function buildTabsSection() {
+    if (!isLoopingFeed()) return '';
+    const avail = TABS.filter(t => tabProducts(t[0]).length);
+    if (!avail.length) return '';
+    if (!avail.some(t => t[0] === activeTab)) activeTab = avail[0][0];
+    const bar = avail.map(t => `<button type="button" class="tab-btn ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
+    const cards = tabProducts(activeTab).map(buildProductCard).join('');
+    return `<div class="tabs-section" id="tabs-section"><div class="tabs-bar">${bar}</div><div class="products-horizontal tabs-row">${cards}</div></div>`;
+}
+function refreshTabs() {
+    const el = document.getElementById('tabs-section');
+    if (!el) return;
+    el.outerHTML = buildTabsSection();
+    attachAllListeners();
+    initImageObserver();
+}
+function setTab(t) {
+    tabTouched = true;
+    activeTab = t;
+    refreshTabs();
+}
+const WHY_CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+function buildWhySection() {
+    if (!isLoopingFeed()) return '';
+    const items = ["Mahsulotni qo'lingizga olgach to'laysiz", "Butun O'zbekiston bo'ylab yetkazamiz", 'Yetkazish 1–4 kunda', 'Savollar uchun Telegram bot: @MaxiMarketUzbot'];
+    return `<div class="why-section"><div class="featured-header"><span class="featured-title">Nega MaxiMarket?</span></div><ul class="why-list">${items.map(t => `<li>${WHY_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`
+}
+
 // Videoda ko'ring: video ombori tayyor bo'lgach to'ldiriladi ({ src, poster, title, price }); bo'sh bo'lsa bo'lim ko'rinmaydi
 const VIDEOS = [];
 function buildVideoSection() {
@@ -640,7 +701,7 @@ function renderProducts() {
         return;
     }
 
-    let html = '';
+    let html = buildTabsSection();
 
     if (featuredProducts.length > 0) {
         html += `
@@ -658,6 +719,7 @@ function renderProducts() {
         `;
     }
 
+    html += buildWhySection();
     html += buildVideoSection();
     html += '<div class="products-grid" id="main-grid"></div>';
     html += '<div class="load-more-container" id="load-more-container"></div>';
@@ -839,6 +901,7 @@ function formatDescription(text) {
 async function openModal(id) {
     currentProduct = products.find(p => String(p.id) === String(id));
     if (!currentProduct) return;
+    rememberSeen(id);
 
     orderOpenedAt = Date.now();
     activeModal = 'order';
@@ -1205,6 +1268,7 @@ document.addEventListener('click', function(e) {
     switch (el.getAttribute('data-act')) {
         case 'banner-go': goToBanner(parseInt(v, 10)); break;
         case 'category': setCategory(v); break;
+        case 'tab': setTab(v); break;
         case 'search-clear': clearSearch(); break;
         case 'slide-prev': slideImage(-1); break;
         case 'slide-next': slideImage(1); break;
