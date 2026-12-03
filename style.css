@@ -1501,3 +1501,38 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .loc-sub { overflow: hidden; text-overflow: ellipsis; font-size: 8px; font-weight: 600; opacity: .75; white-space: nowrap; }
 .categories-scroll { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: max-content; row-gap: 8px; column-gap: 8px; }
 .tg-fab { position: fixed; right: 14px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%; background: #229ed9; color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid var(--siyoh); box-sizing: border-box; box-shadow: 0 6px 16px rgba(0,0,0,.25); z-index: 40; }
+
+/* Siyohrang sarlavha bloki: brend, manzil, qidiruv (egasi namunasi bo'yicha) */
+.app-header {
+    display: block; padding: 12px 14px 16px; margin-bottom: 12px;
+    background: linear-gradient(160deg, #2a1880 0%, #4a2fc0 60%, #5b3fd0 100%);
+    border-radius: 0 0 26px 26px; box-shadow: 0 6px 18px rgba(42, 24, 128, 0.35);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.app-header .logo-img { width: 46px; height: 46px; border-radius: 12px; border: 2px solid rgba(255,255,255,.35); }
+.app-header .brand-text { display: flex !important; flex-direction: column; line-height: 1.05; font-size: 22px !important; letter-spacing: 0 !important; overflow: visible; }
+.app-header .brand-maxi { color: #fff; text-shadow: none; }
+.app-header .brand-market { color: #ff4d5a; text-shadow: none; }
+.brand-sub { font-size: 9.5px; font-weight: 700; letter-spacing: 2.4px; color: rgba(255,255,255,.75); margin-top: 3px; }
+.app-header .lang-btn, .app-header .profile-btn { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.25); box-shadow: none; height: 40px; }
+.app-header .profile-btn { width: 40px; }
+.app-header .loc-btn {
+    display: inline-flex; width: auto; max-width: 100%; height: 34px; margin-top: 12px; padding: 0 14px; gap: 6px;
+    border-radius: 17px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.14); color: #fff;
+}
+.app-header .loc-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.app-header .loc-label { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-header .loc-sub { font-size: 11px; font-weight: 600; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-header .search-box { position: static; margin: 12px 0 0; border: none; border-radius: 24px; padding: 4px 16px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.app-header .search-box input { font-size: 14px; padding: 10px 0; }
+@media (max-width: 380px) {
+    .app-header .brand-text { font-size: 19px !important; }
+    .app-header .logo-img { width: 40px; height: 40px; }
+    .app-header .lang-btn, .app-header .profile-btn { height: 36px; }
+    .app-header .profile-btn { width: 36px; }
+}
+
+/* Kategoriyalar: bitta qator, 30% kichikroq */
+.categories-scroll { display: flex; grid-template-rows: none; }
+.category-btn.cat-img { width: 56px; height: 67px; border-radius: 11px; }
