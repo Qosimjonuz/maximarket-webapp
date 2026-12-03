@@ -1488,7 +1488,9 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .tabs-bar::-webkit-scrollbar { display: none; }
 .tab-btn { flex-shrink: 0; border: 2px solid var(--siyoh); background: #fff; color: var(--siyoh); font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 18px; cursor: pointer; }
 .tab-btn.active { background: var(--siyoh); color: #fff; }
-.why-section { border: 2px solid var(--siyoh); border-radius: 16px; padding: 12px 10px; margin-bottom: 16px; background: #fff; }
+.why-section { border: 2px solid var(--siyoh); border-radius: 16px; padding: 12px 10px; margin-bottom: 16px; background: #fff url(media/fon-podium.webp) center / cover no-repeat; }
+.why-section .why-list li { background: rgba(255,255,255,.88); border-radius: 10px; padding: 6px 8px; }
+.why-section .featured-header { background: rgba(255,255,255,.88); border-radius: 10px; padding: 6px 8px; }
 .why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .why-list li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #223; }
 .why-list svg { flex-shrink: 0; color: #16a34a; }
@@ -1497,8 +1499,5 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .loc-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
 .loc-label { font-size: 11px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .loc-sub { overflow: hidden; text-overflow: ellipsis; font-size: 8px; font-weight: 600; opacity: .75; white-space: nowrap; }
-.brand-text { background: var(--siyoh); border-radius: 12px; padding: 3px 8px; font-size: 15px !important; letter-spacing: 0 !important; overflow: visible; text-overflow: clip; box-shadow: 0 2px 6px rgba(91,63,208,.35); }
-.brand-maxi, .brand-market { color: #fff; text-shadow: none; }
-.brand-market { color: #ffe27a; }
 .categories-scroll { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: max-content; row-gap: 8px; column-gap: 8px; }
 .tg-fab { position: fixed; right: 14px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%; background: #229ed9; color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid var(--siyoh); box-sizing: border-box; box-shadow: 0 6px 16px rgba(0,0,0,.25); z-index: 40; }

@@ -46,9 +46,9 @@ const COLORS = [
 ];
 
 const banners = [
-    { image: "media/banner-asosiy.webp" },
+    { image: "media/banner-qish1.webp" },
+    { image: "media/banner-qish2.webp" },
     { image: "https://i.ibb.co/SCt3rvf/file-00000000bccc821081db3f3c75491931.png" },
-    { image: "https://i.ibb.co/KpmBYqtQ/file-000000002af88210b08be720dc738edd.png" },
     { image: "https://i.ibb.co/QVPj1Pn/file-0000000009a0820da87ac5c4a57dbabb.png" },
     { image: "https://i.ibb.co/5NgCbCt/file-00000000a72081f79b62cc44f1e32790.png" },
     { image: "https://i.ibb.co/TD1HzzkN/file-00000000f36481fabf1dac154c72871d.png" },
