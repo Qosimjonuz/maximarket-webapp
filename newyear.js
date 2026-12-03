@@ -37,9 +37,9 @@
 
     // app.js uchun: virtual turkumlar (Yangi yil sovg'alari va byudjet bo'yicha)
     var CATS = [
-        { id: 'ny', emoji: '🎄', name: 'Yangi yil sovg‘alari', test: isGift },
-        { id: 'ny100', emoji: '🎁', name: '100 minggacha', test: function (p) { var v = priceOf(p); return v > 0 && v <= 100000; } },
-        { id: 'ny200', emoji: '🎁', name: '200 minggacha', test: function (p) { var v = priceOf(p); return v > 0 && v <= 200000; } }
+        { id: 'ny', name: 'Yangi yil sovg‘alari', test: isGift },
+        { id: 'ny100', name: '100 minggacha', test: function (p) { var v = priceOf(p); return v > 0 && v <= 100000; } },
+        { id: 'ny200', name: '200 minggacha', test: function (p) { var v = priceOf(p); return v > 0 && v <= 200000; } }
     ];
 
     function categoryTest(id) {
@@ -54,7 +54,7 @@
         box.setAttribute('aria-hidden', 'true');
         var n = window.innerWidth < 500 ? 16 : 24;
         for (var i = 0; i < n; i++) {
-            var f = el('span', 'ny-flake', '❄');
+            var f = el('span', 'ny-flake', '');
             var size = 8 + Math.random() * 10;
             f.style.left = (Math.random() * 100).toFixed(2) + '%';
             f.style.fontSize = size.toFixed(1) + 'px';
@@ -133,16 +133,16 @@
                 var d = Math.floor(s / 86400); s -= d * 86400;
                 var h = Math.floor(s / 3600); s -= h * 3600;
                 var m = Math.floor(s / 60); s -= m * 60;
-                label.textContent = '🎄 Yangi yilga qoldi:';
+                label.textContent = 'Yangi yilga qoldi:';
                 time.textContent = d + ' kun ' + two(h) + ':' + two(m) + ':' + two(s);
                 bar.classList.remove('ny-bar-done');
             } else {
-                label.textContent = '🎉 Yangi yilingiz bilan!';
+                label.textContent = 'Yangi yilingiz bilan!';
                 time.textContent = 'Bayram chegirmalari davom etmoqda';
                 bar.classList.add('ny-bar-done');
             }
             ship.textContent = t <= SHIP_CUTOFF
-                ? '🚚 Yangi yilgacha yetib kelishi uchun 27-dekabrgacha buyurtma bering (yetkazish 1–4 kun)'
+                ? 'Yangi yilgacha yetib kelishi uchun 27-dekabrgacha buyurtma bering (yetkazish 1–4 kun)'
                 : '';
             ship.style.display = ship.textContent ? '' : 'none';
         }
@@ -163,7 +163,7 @@
             c.style.animationDuration = (1.8 + Math.random() * 1.4).toFixed(2) + 's';
             box.appendChild(c);
         }
-        var msg = el('div', 'ny-toast', '🎄 Yangi yilingiz bilan! Buyurtmangiz qabul qilindi');
+        var msg = el('div', 'ny-toast', 'Yangi yilingiz bilan! Buyurtmangiz qabul qilindi');
         box.appendChild(msg);
         document.body.appendChild(box);
         setTimeout(function () { box.remove(); }, 4200);
@@ -171,7 +171,7 @@
 
     window.MMNY = {
         active: active,
-        categories: active ? CATS.map(function (c) { return { id: c.id, emoji: c.emoji, name: c.name }; }) : [],
+        categories: active ? CATS.map(function (c) { return { id: c.id, name: c.name }; }) : [],
         categoryTest: function (id) { return active ? categoryTest(id) : null; },
         isGift: function (p) { return active && !!p && (p.categories || []).indexOf('sovga') >= 0; },
         celebrate: celebrate

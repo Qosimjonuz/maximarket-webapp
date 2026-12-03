@@ -7,7 +7,7 @@ const { launch } = require('./pw');
 
 const ROOT = path.join(__dirname, '..', '..');
 const API = 'https://maximarketbot-production.up.railway.app';
-const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png',
+const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp',
   '.json': 'application/json', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
 
 function serve() {
@@ -217,7 +217,7 @@ async function testLang(browser, base) {
     all: document.querySelector('.category-btn[data-v="all"] .cat-name').textContent,
     buy: document.querySelector('.buy-btn-h').textContent.trim(),
   }));
-  assert.deepStrictEqual(r, { lang: 'ru', code: 'RU', ph: 'Поиск товаров...', all: 'Все', buy: '🛒 Купить' }, JSON.stringify(r));
+  assert.deepStrictEqual(r, { lang: 'ru', code: 'RU', ph: 'Поиск товаров...', all: 'Все', buy: 'Купить' }, JSON.stringify(r));
   const titles = await p.$$eval('.product-title-h', (x) => x.map((e) => e.textContent));
   assert.ok(titles.length && titles.every((t) => /^Товар <b>\d$/.test(t)), 'mahsulot nomi rus tilida va xavfsiz: ' + titles);
   assert.strictEqual(await p.$$eval('.product-title-h b', (x) => x.length), 0, 'nomdagi HTML ishlamasligi kerak');
