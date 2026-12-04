@@ -709,6 +709,10 @@ function tabProducts(tab) {
     if (tab === 'seen') return seenIds().map(byId).filter(Boolean).slice(0, 10);
     return [];
 }
+const MORE_ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function moreBtn(act, v, label, active) {
+    return `<button type="button" class="more-btn ${active ? 'active' : ''}" data-act="${act}" data-v="${v}" aria-label="${label}">Batafsil ko'rish ${MORE_ARROW}</button>`;
+}
 function buildTabsSection() {
     if (!isLoopingFeed()) return '';
     const avail = TABS.filter(t => tabProducts(t[0]).length);
@@ -716,7 +720,7 @@ function buildTabsSection() {
     if (!avail.some(t => t[0] === activeTab)) activeTab = avail[0][0];
     const bar = avail.map(t => t[0] === 'seen'
         ? `<button type="button" class="tab-btn ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`
-        : `<button type="button" class="tab-card ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}" aria-label="${t[1]}"><img src="media/tab-${t[0]}.webp" alt="${t[1]}" width="900" height="411" decoding="async"></button>`).join('');
+        : `<div class="card-col"><button type="button" class="tab-card ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}" aria-label="${t[1]}"><img src="media/tab-${t[0]}.webp" alt="${t[1]}" width="900" height="411" decoding="async"></button>${moreBtn('tab', t[0], t[1], t[0] === activeTab)}</div>`).join('');
     const cards = tabProducts(activeTab).map(buildProductCard).join('');
     return `<div class="tabs-section box-frame box-tabs" id="tabs-section"><div class="tabs-bar">${bar}</div><div class="products-horizontal tabs-row">${cards}</div></div>`;
 }
@@ -768,7 +772,7 @@ function buildPromoSection() {
     if (!isLoopingFeed()) return '';
     const avail = PROMOS.filter(t => promoProducts(t[0]).length);
     if (!avail.length) return '';
-    const bar = avail.map(t => `<button type="button" class="promo-card ${t[0] === activePromo ? 'active' : ''}" data-act="promo" data-v="${t[0]}" aria-label="${t[1]}" aria-expanded="${t[0] === activePromo}">${['', '-2', '-3'].map((x, i) => `<img class="${i ? '' : 'on'}" src="media/promo-${t[0]}${x}.webp" alt="${i ? '' : t[1]}" width="500" height="322" loading="lazy" decoding="async">`).join('')}</button>`).join('');
+    const bar = avail.map(t => `<div class="card-col"><button type="button" class="promo-card ${t[0] === activePromo ? 'active' : ''}" data-act="promo" data-v="${t[0]}" aria-label="${t[1]}" aria-expanded="${t[0] === activePromo}">${['', '-2', '-3'].map((x, i) => `<img class="${i ? '' : 'on'}" src="media/promo-${t[0]}${x}.webp" alt="${i ? '' : t[1]}" width="500" height="322" loading="lazy" decoding="async">`).join('')}</button>${moreBtn('promo', t[0], t[1], t[0] === activePromo)}</div>`).join('');
     const cards = activePromo ? promoProducts(activePromo).map(buildProductCard).join('') : '';
     return `<div class="promo-section box-frame box-promo" id="promo-section"><div class="promo-bar">${bar}</div>${cards ? `<div class="products-horizontal promo-row">${cards}</div>` : ''}</div>`;
 }

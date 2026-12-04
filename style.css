@@ -1623,3 +1623,12 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .promo-card img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
 .promo-card img.on { opacity: 1; }
 .why-section .nega-wrap { margin-bottom: 4px; }
+/* Rasmlar ostidagi alohida tugma */
+.card-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.more-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 9px 10px; border-radius: 999px; border: 2px solid var(--siyoh); background: #fff; color: var(--siyoh); font-weight: 800; font-size: 13px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s; }
+.more-btn.active, .more-btn:active { background: var(--siyoh); color: #fff; }
+.box-tabs .more-btn { border-color: #e0457b; color: #c2185b; }
+.box-tabs .more-btn.active { background: #e0457b; color: #fff; }
+.box-promo .more-btn { border-color: #f29d12; color: #b86e00; }
+.box-promo .more-btn.active { background: #f29d12; color: #fff; }
+.promo-bar { align-items: start; }
