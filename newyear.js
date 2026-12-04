@@ -52,9 +52,18 @@
         if (reduce) return;
         var box = el('div', 'ny-snow');
         box.setAttribute('aria-hidden', 'true');
-        var n = window.innerWidth < 500 ? 16 : 24;
+        var n = window.innerWidth < 500 ? 32 : 48;
+        var NS = 'http://www.w3.org/2000/svg';
+        var D = 'M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2'
+            + 'M3.3 7l.8 3M3.3 7l3-.8M20.7 17l-.8-3M20.7 17l-3 .8M3.3 17l3 .8M3.3 17l.8-3M20.7 7l-3-.8M20.7 7l-.8 3';
         for (var i = 0; i < n; i++) {
             var f = el('span', 'ny-flake', '');
+            var svg = document.createElementNS(NS, 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            var p = document.createElementNS(NS, 'path');
+            p.setAttribute('d', D);
+            svg.appendChild(p);
+            f.appendChild(svg);
             var size = 8 + Math.random() * 10;
             f.style.left = (Math.random() * 100).toFixed(2) + '%';
             f.style.fontSize = size.toFixed(1) + 'px';
