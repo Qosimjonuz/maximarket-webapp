@@ -408,8 +408,8 @@ function filterProducts() {
             (p.description || '').toLowerCase().includes(query) ||
             pdesc(p).toLowerCase().includes(query);
         const nyTest = window.MMNY && window.MMNY.categoryTest(activeCategory);
-        const matchesCategory = activeCategory === 'all' ||
-            (nyTest ? nyTest(p) : (p.categories && p.categories.includes(activeCategory)));
+        const matchesCategory = activeCategory === 'all' || (activeCategory === 'favs' ? isFav(p.id) :
+            (nyTest ? nyTest(p) : (p.categories && p.categories.includes(activeCategory))));
         return matchesSearch && matchesCategory;
     });
     clearBtn.style.display = query ? 'flex' : 'none';
@@ -476,6 +476,7 @@ async function loadProducts() {
         resetLoadMore();
         renderProducts();
         loadTopIds();
+        renderTodayDeal();
         openProductFromUrl();
     } catch (error) {
         container.innerHTML = '<p class="loading">Xatolik. Qayta urinib ko\'ring.</p>';
@@ -560,6 +561,7 @@ function buildProductCard(p) {
                 class="product-img"
             >
             ${discountPercent > 0 ? `<div class="discount-badge-h">-${discountPercent}%</div>` : ''}
+            ${favBtn(productId)}
             ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">Sovg\'aga zo\'r</div>' : ''}
         </div>
         <div class="product-title-h">${escapeHtml(ptitle(p).substring(0, 40))}</div>
@@ -593,6 +595,7 @@ function buildBigProductCard(p) {
                 class="product-img"
             >
             ${discountPercent > 0 ? `<div class="discount-badge-h">-${discountPercent}%</div>` : ''}
+            ${favBtn(productId)}
             ${window.MMNY && window.MMNY.isGift(p) ? '<div class="ny-gift-badge">Sovg\'aga zo\'r</div>' : ''}
         </div>
         <div class="big-product-body">
@@ -613,6 +616,72 @@ let activeTab = 'top';
 let tabTouched = false;
 let topIds = [];
 const SEEN_KEY = 'mm_seen';
+// Saralanganlar: faqat shu brauzerda (localStorage 'mm_favs'), shaxsiy ma'lumot emas
+const FAV_KEY = 'mm_favs';
+const HEART_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8C19.5 15.9 12 20.5 12 20.5z"/></svg>';
+function favIds() {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]').filter(x => /^[0-9a-f]{24}$/.test(x)); } catch (e) { return []; }
+}
+function isFav(id) { return favIds().includes(String(id)); }
+function favBtn(id) {
+    const on = isFav(id);
+    return `<button type="button" class="fav-btn${on ? ' on' : ''}" data-fav="${id}" aria-pressed="${on}" aria-label="Saralanganga qo'shish">${HEART_SVG}</button>`;
+}
+function updateFavBadge() {
+    const n = favIds().length;
+    document.querySelectorAll('[data-fav-count]').forEach(b => { b.textContent = n; b.hidden = !n; });
+}
+function toggleFav(id) {
+    id = String(id);
+    let a = favIds();
+    a = a.includes(id) ? a.filter(x => x !== id) : [id].concat(a).slice(0, 100);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch (e) {}
+    const on = a.includes(id);
+    document.querySelectorAll('[data-fav="' + id + '"]').forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    updateFavBadge();
+    if (activeCategory === 'favs') filterProducts();
+}
+function showFavs() {
+    setCategory(activeCategory === 'favs' ? 'all' : 'favs');
+    document.querySelectorAll('.fav-head').forEach(b => b.classList.toggle('on', activeCategory === 'favs'));
+    const c = document.getElementById('products-container');
+    if (c) window.scrollTo({ top: Math.max(0, c.offsetTop - 140), behavior: 'smooth' });
+}
+
+// Bugungi chegirma: har kuni eng katta chegirmali mahsulotlardan biri (yarim tunda almashadi). Narx bazadagi haqiqiy narx.
+let dealTimer = null;
+function todayDeal() {
+    const list = products.filter(p => p.price > 0 && p.discount_price > 0 && p.discount_price < p.price && (p.stock == null || p.stock > 0))
+        .sort((x, y) => (x.discount_price / x.price) - (y.discount_price / y.price) || String(x.id).localeCompare(String(y.id)))
+        .slice(0, 10);
+    if (!list.length) return null;
+    const d = new Date();
+    const day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+    return list[day % list.length];
+}
+function renderTodayDeal() {
+    const box = document.getElementById('today-deal');
+    if (!box) return;
+    const p = todayDeal();
+    if (!p) { box.hidden = true; return; }
+    const pct = Math.round((1 - p.discount_price / p.price) * 100);
+    box.hidden = false;
+    box.setAttribute('data-deal', String(p.id));
+    box.innerHTML = `<span class="deal-ico"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <span class="deal-text"><span class="deal-title">Bugungi chegirma</span><span class="deal-sub">${escapeHtml(ptitle(p).substring(0, 34))} · -${pct}% · ${(p.discount_price || 0).toLocaleString()} so'm</span></span>
+        <span class="deal-time" aria-label="Kun mahsuloti almashishigacha"><b data-dt="h">00</b><b data-dt="m">00</b><b data-dt="s">00</b></span>`;
+    const tick = () => {
+        const n = new Date(), end = new Date(n); end.setHours(24, 0, 0, 0);
+        let s = Math.max(0, Math.floor((end - n) / 1000));
+        if (s === 0) { renderTodayDeal(); return; }
+        const v = { h: Math.floor(s / 3600), m: Math.floor(s / 60) % 60, s: s % 60 };
+        Object.keys(v).forEach(k => { const el = box.querySelector('[data-dt="' + k + '"]'); if (el) el.textContent = String(v[k]).padStart(2, '0'); });
+    };
+    tick();
+    if (dealTimer) clearInterval(dealTimer);
+    dealTimer = setInterval(tick, 1000);
+}
+
 const TABS = [['top', "Eng ko'p sotilganlar"], ['new', 'Yangi kelganlar'], ['seen', "Oxirgi ko'rilganlar"]];
 function seenIds() {
     try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]').filter(x => /^[0-9a-f]{24}$/.test(x)); } catch (e) { return []; }
@@ -645,7 +714,9 @@ function buildTabsSection() {
     const avail = TABS.filter(t => tabProducts(t[0]).length);
     if (!avail.length) return '';
     if (!avail.some(t => t[0] === activeTab)) activeTab = avail[0][0];
-    const bar = avail.map(t => `<button type="button" class="tab-btn ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
+    const bar = avail.map(t => t[0] === 'seen'
+        ? `<button type="button" class="tab-btn ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`
+        : `<button type="button" class="tab-card ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}" aria-label="${t[1]}"><img src="media/tab-${t[0]}.webp" alt="${t[1]}" width="338" height="158" decoding="async"></button>`).join('');
     const cards = tabProducts(activeTab).map(buildProductCard).join('');
     return `<div class="tabs-section" id="tabs-section"><div class="tabs-bar">${bar}</div><div class="products-horizontal tabs-row">${cards}</div></div>`;
 }
@@ -685,7 +756,9 @@ function buildVideoSection() {
 function renderProducts() {
     const container = document.getElementById('products-container');
     if (filteredProducts.length === 0) {
-        container.innerHTML = '<p class="loading">Mahsulot topilmadi</p>';
+        container.innerHTML = activeCategory === 'favs'
+            ? '<p class="loading">Saralanganlar bo\'sh. Mahsulotdagi yurakchani bosing.</p>'
+            : '<p class="loading">Mahsulot topilmadi</p>';
         return;
     }
 
@@ -1249,6 +1322,23 @@ window.addEventListener('popstate', function(event) {
 
 
 // ==================== HODISALAR (inline onclick o'rniga: qat'iy CSP) ====================
+// Yurakcha kartochka ichida: kartochka ochilmasligi uchun capture bosqichida ushlanadi
+document.addEventListener('click', function(e) {
+    const f = e.target.closest('[data-fav]');
+    if (!f) return;
+    e.stopPropagation();
+    e.preventDefault();
+    toggleFav(f.getAttribute('data-fav'));
+}, true);
+// Qidiruv pastga surilganda ham tepada qoladi: sarlavha qidiruvgacha yuqoriga chiqib to'xtaydi
+function stickHeader() {
+    const h = document.querySelector('.app-header'), s = h && h.querySelector('.search-box');
+    if (h && s) h.style.setProperty('--hdr-stick', (-(s.offsetTop - 8)) + 'px');
+}
+window.addEventListener('resize', stickHeader);
+window.addEventListener('load', stickHeader);
+stickHeader();
+updateFavBadge();
 document.addEventListener('click', function(e) {
     const el = e.target.closest('[data-act]');
     if (!el) return;
@@ -1257,6 +1347,8 @@ document.addEventListener('click', function(e) {
         case 'banner-go': goToBanner(parseInt(v, 10)); break;
         case 'category': setCategory(v); break;
         case 'tab': setTab(v); break;
+        case 'favs': showFavs(); break;
+        case 'deal': openModal(el.getAttribute('data-deal')); break;
         case 'search-clear': clearSearch(); break;
         case 'slide-prev': slideImage(-1); break;
         case 'slide-next': slideImage(1); break;
