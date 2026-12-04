@@ -57,3 +57,5 @@
 @media (prefers-reduced-motion: reduce) {
         .ny-snow, .ny-confetti { display: none; }
 }
+/* Yangi yil vaqti: siyohrang ramka */
+.ny-bar { border: 3px solid #5b3fd0; }
