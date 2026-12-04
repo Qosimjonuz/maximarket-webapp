@@ -1622,3 +1622,4 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .promo-card { position: relative; aspect-ratio: 500 / 322; }
 .promo-card img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
 .promo-card img.on { opacity: 1; }
+.why-section .nega-wrap { margin-bottom: 4px; }

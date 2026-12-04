@@ -746,14 +746,12 @@ function setTab(t) {
     activeTab = t;
     refreshTabs();
 }
-const WHY_CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 function buildWhySection() {
     if (!isLoopingFeed()) return '';
-    const items = ["Mahsulotni qo'lingizga olgach to'laysiz", "Butun O'zbekiston bo'ylab yetkazamiz", 'Yetkazish 1–4 kunda', 'Savollar uchun Telegram bot: @MaxiMarketUzbot'];
     const alts = ["Qo'lingizga olgach to'laysiz", "Butun O'zbekiston bo'ylab yetkazamiz", 'Yetkazish 1–4 kunda', 'Savollaringizga javob beramiz', 'Har kuni yangi chegirma'];
     const slides = alts.map((a, i) => `<div class="mavsum-slide nega-slide"><img src="media/nega-${i + 1}.webp" alt="${a}" width="900" height="391" loading="lazy" decoding="async"></div>`).join('');
     const dots = alts.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('');
-    return `<div class="why-section"><div class="featured-header"><span class="featured-title">Nega MaxiMarket?</span></div><div class="mavsum-wrap nega-wrap"><div class="mavsum-track" id="nega-track">${slides}</div><div class="mavsum-dots" id="nega-dots">${dots}</div></div><ul class="why-list">${items.map(t => `<li>${WHY_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`
+    return `<div class="why-section"><div class="featured-header"><span class="featured-title">Nega MaxiMarket?</span></div><div class="mavsum-wrap nega-wrap"><div class="mavsum-track" id="nega-track">${slides}</div><div class="mavsum-dots" id="nega-dots">${dots}</div></div></div>`
 }
 
 // Promo rasmlar ("Nega MaxiMarket?" ostida): bosilganda tagida mos mahsulotlar
