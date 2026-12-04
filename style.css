@@ -1563,3 +1563,17 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .tab-card { padding: 0; border: 3px solid transparent; border-radius: 18px; overflow: hidden; background: none; cursor: pointer; display: block; -webkit-tap-highlight-color: transparent; }
 .tab-card img { display: block; width: 100%; height: auto; }
 .tab-card.active { border-color: var(--siyoh); box-shadow: 0 4px 12px rgba(91,63,208,.35); }
+
+/* Sevimlilar tugmasi til tugmasi kabi (yurak + son) */
+.fav-head { width: auto; height: 40px; padding: 0 12px; gap: 5px; border-radius: 20px; font-weight: 800; font-size: 14px; }
+.fav-head .fav-count { position: static; min-width: 0; height: auto; padding: 0; background: none; color: inherit; font-size: 14px; line-height: 1; }
+.fav-head.on .fav-count { color: #e5315a; }
+@media (max-width: 380px) { .fav-head { height: 36px; padding: 0 9px; width: auto; } }
+/* Kartochkadagi yurak: qizil */
+.fav-btn { color: #e5315a; }
+.fav-btn.on { background: #fff; }
+/* Rasmli bo'lim kartochkalari: oq hoshiyasiz, 60% kichikroq */
+.tabs-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+.tab-card { width: 40%; max-width: 200px; border: none; border-radius: 14px; background: transparent; box-shadow: none; opacity: .75; transition: opacity .15s, transform .15s; }
+.tab-card.active { opacity: 1; box-shadow: 0 0 0 3px var(--siyoh); transform: translateY(-1px); }
+.tabs-bar .tab-btn { flex-basis: 100%; }
