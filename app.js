@@ -768,6 +768,61 @@ function setPromo(k) {
     if (row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+// Mavsumiy chegirmalar ichidagi almashinuvchi rasmlar: bosilganda pastdagi qator shu mavzu mahsulotlari bilan to'ladi
+const MAVSUM = [
+    ['isit', 'Uyni isiting', /isitgich|termopushka|qizdirg|issiq/],
+    ['ny', 'Yangi yil bezaklari', /yangi yil|archa|qorbobo|girlyanda/],
+    ['bola', "Bolalarga sovg'a", /chodir|o.yinchoq|ayiqcha|bolalar/],
+    ['erkak', "Erkaklarga sovg'a", /soat|zanjir|uzuk|erkak/],
+    ['yulduz', 'Yulduzli kechalar', /proyektor|planetarium|yulduz/]
+];
+let activeMavsum = '';
+let mavsumTimer = null;
+function mavsumProducts(k) {
+    const t = MAVSUM.find(x => x[0] === k);
+    if (!t) return [];
+    const pct = p => (p.price > 0 && p.discount_price > 0 && p.discount_price < p.price) ? 1 - p.discount_price / p.price : 0;
+    return products.filter(p => (p.stock == null || p.stock > 0) && t[2].test(((p.title || '') + ' ' + ptitle(p)).toLowerCase().replace(/[\u2018\u2019\u02bb\u02bc`]/g, "'")))
+        .sort((a, b) => pct(b) - pct(a)).slice(0, 20);
+}
+function buildMavsumCarousel() {
+    const avail = MAVSUM.filter(t => mavsumProducts(t[0]).length);
+    if (!avail.length) return '';
+    const slides = avail.map((t, i) => `<button type="button" class="mavsum-slide ${t[0] === activeMavsum ? 'active' : ''}" data-act="mavsum" data-v="${t[0]}" aria-label="${t[1]}"><img src="media/mavsum-${t[0]}.webp" alt="${t[1]}" width="900" height="391" ${i ? 'loading="lazy" ' : ''}decoding="async"></button>`).join('');
+    const dots = avail.map((t, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('');
+    return `<div class="mavsum-wrap"><div class="mavsum-track" id="mavsum-track">${slides}</div><div class="mavsum-dots" id="mavsum-dots">${dots}</div></div>`;
+}
+function startMavsumCarousel() {
+    if (mavsumTimer) clearInterval(mavsumTimer);
+    const track = document.getElementById('mavsum-track');
+    if (!track) return;
+    const dots = document.querySelectorAll('#mavsum-dots span');
+    const idx = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    track.addEventListener('scroll', () => { const i = idx(); dots.forEach((d, j) => d.classList.toggle('active', j === i)); }, { passive: true });
+    let paused = false;
+    track.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+    track.addEventListener('touchend', () => { setTimeout(() => { paused = false; }, 6000); }, { passive: true });
+    mavsumTimer = setInterval(() => {
+        if (paused || document.hidden || !document.body.contains(track)) return;
+        const n = track.children.length;
+        if (n < 2) return;
+        const next = (idx() + 1) % n;
+        track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+    }, 4500);
+}
+function setMavsum(k) {
+    activeMavsum = activeMavsum === k ? '' : k;
+    const row = document.getElementById('featured-scroll');
+    if (!row) return;
+    const list = activeMavsum ? mavsumProducts(activeMavsum) : featuredProducts.slice(0, FIRST_HORIZONTAL);
+    row.innerHTML = list.map(buildProductCard).join('');
+    row.scrollLeft = 0;
+    document.querySelectorAll('.mavsum-slide').forEach(b => b.classList.toggle('active', b.getAttribute('data-v') === activeMavsum));
+    attachAllListeners();
+    initImageObserver();
+    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
 // Videoda ko'ring: video ombori tayyor bo'lgach to'ldiriladi ({ src, poster, title, price }); bo'sh bo'lsa bo'lim ko'rinmaydi
 const VIDEOS = [];
 function buildVideoSection() {
@@ -796,13 +851,14 @@ function renderProducts() {
     if (featuredProducts.length > 0) {
         html += `
             <div class="featured-section">
+                ${isLoopingFeed() ? buildMavsumCarousel() : ''}
                 <div class="featured-header">
                     <span class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="8" cy="8" r="1.5"/></svg></span>
                     <span class="featured-title">Mavsumiy chegirmalar</span>
                 </div>
                 <div class="products-horizontal" id="featured-scroll">
         `;
-        featuredProducts.slice(0, FIRST_HORIZONTAL).forEach(p => { html += buildProductCard(p); });
+        (activeMavsum && isLoopingFeed() ? mavsumProducts(activeMavsum) : featuredProducts.slice(0, FIRST_HORIZONTAL)).forEach(p => { html += buildProductCard(p); });
         html += `
                 </div>
             </div>
@@ -823,6 +879,7 @@ function renderProducts() {
     initImageObserver();
     startAutoScroll();
     setupAutoLoadMore();
+    startMavsumCarousel();
 }
 
 
@@ -1378,6 +1435,7 @@ document.addEventListener('click', function(e) {
         case 'category': setCategory(v); break;
         case 'tab': setTab(v); break;
         case 'promo': setPromo(v); break;
+        case 'mavsum': setMavsum(v); break;
         case 'favs': showFavs(); break;
         case 'deal': openModal(el.getAttribute('data-deal')); break;
         case 'search-clear': clearSearch(); break;
