@@ -739,6 +739,35 @@ function buildWhySection() {
     return `<div class="why-section"><div class="featured-header"><span class="featured-title">Nega MaxiMarket?</span></div><ul class="why-list">${items.map(t => `<li>${WHY_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`
 }
 
+// Promo rasmlar ("Nega MaxiMarket?" ostida): bosilganda tagida mos mahsulotlar
+const PROMOS = [['70', "70% gacha chegirma"], ['maishiy', 'Maishiy texnikalarga chegirma']];
+let activePromo = '';
+function promoPct(p) { return p.price > 0 && p.discount_price > 0 && p.discount_price < p.price ? Math.round((1 - p.discount_price / p.price) * 100) : 0; }
+function promoProducts(k) {
+    const inStock = p => p.stock == null || p.stock > 0;
+    if (k === '70') return products.filter(p => inStock(p) && promoPct(p) > 0 && promoPct(p) <= 70).sort((a, b) => promoPct(b) - promoPct(a)).slice(0, 20);
+    if (k === 'maishiy') return products.filter(p => inStock(p) && p.categories && p.categories.includes('maishiy')).sort((a, b) => promoPct(b) - promoPct(a)).slice(0, 20);
+    return [];
+}
+function buildPromoSection() {
+    if (!isLoopingFeed()) return '';
+    const avail = PROMOS.filter(t => promoProducts(t[0]).length);
+    if (!avail.length) return '';
+    const bar = avail.map(t => `<button type="button" class="promo-card ${t[0] === activePromo ? 'active' : ''}" data-act="promo" data-v="${t[0]}" aria-label="${t[1]}" aria-expanded="${t[0] === activePromo}"><img src="media/promo-${t[0]}.webp" alt="${t[1]}" width="500" height="322" loading="lazy" decoding="async"></button>`).join('');
+    const cards = activePromo ? promoProducts(activePromo).map(buildProductCard).join('') : '';
+    return `<div class="promo-section" id="promo-section"><div class="promo-bar">${bar}</div>${cards ? `<div class="products-horizontal promo-row">${cards}</div>` : ''}</div>`;
+}
+function setPromo(k) {
+    activePromo = activePromo === k ? '' : k;
+    const el = document.getElementById('promo-section');
+    if (!el) return;
+    el.outerHTML = buildPromoSection();
+    attachAllListeners();
+    initImageObserver();
+    const row = document.querySelector('#promo-section .promo-row');
+    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
 // Videoda ko'ring: video ombori tayyor bo'lgach to'ldiriladi ({ src, poster, title, price }); bo'sh bo'lsa bo'lim ko'rinmaydi
 const VIDEOS = [];
 function buildVideoSection() {
@@ -781,6 +810,7 @@ function renderProducts() {
     }
 
     html += buildWhySection();
+    html += buildPromoSection();
     html += buildVideoSection();
     html += '<div class="products-grid" id="main-grid"></div>';
     html += '<div class="load-more-container" id="load-more-container"></div>';
@@ -1347,6 +1377,7 @@ document.addEventListener('click', function(e) {
         case 'banner-go': goToBanner(parseInt(v, 10)); break;
         case 'category': setCategory(v); break;
         case 'tab': setTab(v); break;
+        case 'promo': setPromo(v); break;
         case 'favs': showFavs(); break;
         case 'deal': openModal(el.getAttribute('data-deal')); break;
         case 'search-clear': clearSearch(); break;
