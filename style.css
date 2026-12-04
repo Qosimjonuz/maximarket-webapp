@@ -1615,3 +1615,4 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .box-seen { border-color: #14a38b; background: linear-gradient(180deg, #ddf6f0 0%, #ffffff 100%); box-shadow: 0 4px 16px rgba(20, 163, 139, .18); }
 .box-seen .featured-header { border-bottom-color: #9edfd2; }
 .box-seen .featured-title, .box-seen .featured-icon { color: #0e7f6c; }
+.seen-banner { display: block; width: 100%; height: auto; aspect-ratio: 900 / 409; border-radius: 14px; margin: 0 0 10px; }

@@ -725,7 +725,7 @@ function buildSeenSection() {
     if (!isLoopingFeed()) return '<div id="seen-section" hidden></div>';
     const list = tabProducts('seen');
     if (!list.length) return '<div id="seen-section" hidden></div>';
-    return `<div class="box-frame box-seen" id="seen-section"><div class="featured-header"><span class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="featured-title">Oxirgi ko'rilganlar</span></div><div class="products-horizontal">${list.map(buildProductCard).join('')}</div></div>`;
+    return `<div class="box-frame box-seen" id="seen-section"><img class="seen-banner" src="media/tab-seen.webp" alt="Oxirgi ko'rilganlar" width="900" height="409" loading="lazy" decoding="async"><div class="products-horizontal">${list.map(buildProductCard).join('')}</div></div>`;
 }
 function refreshSeen() {
     const el = document.getElementById('seen-section');
