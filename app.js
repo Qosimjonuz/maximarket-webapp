@@ -716,7 +716,7 @@ function buildTabsSection() {
     if (!avail.some(t => t[0] === activeTab)) activeTab = avail[0][0];
     const bar = avail.map(t => t[0] === 'seen'
         ? `<button type="button" class="tab-btn ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`
-        : `<button type="button" class="tab-card ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}" aria-label="${t[1]}"><img src="media/tab-${t[0]}.webp" alt="${t[1]}" width="330" height="150" decoding="async"></button>`).join('');
+        : `<button type="button" class="tab-card ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}" aria-label="${t[1]}"><img src="media/tab-${t[0]}.webp" alt="${t[1]}" width="900" height="411" decoding="async"></button>`).join('');
     const cards = tabProducts(activeTab).map(buildProductCard).join('');
     return `<div class="tabs-section" id="tabs-section"><div class="tabs-bar">${bar}</div><div class="products-horizontal tabs-row">${cards}</div></div>`;
 }
