@@ -1670,3 +1670,20 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .modal-thumbs .thumb.active { border-color: var(--siyoh); }
 .order-head { margin: 0 0 6px; }
 .order-head .order-title { margin-bottom: 6px; }
+/* Ism/telefon: chapda belgi, o'ngda dumaloq tasdiq belgisi */
+.field-wrap { position: relative; }
+.field-wrap .field-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; background: #efeafe; color: var(--siyoh); display: flex; align-items: center; justify-content: center; pointer-events: none; }
+#order-form .field-wrap input { padding-left: 52px; padding-right: 48px; }
+.field-wrap .field-ok { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 2px solid #d5d0e6; color: transparent; display: flex; align-items: center; justify-content: center; transition: border-color .2s, color .2s, background .2s; pointer-events: none; }
+.field-wrap.valid .field-ok { border-color: var(--siyoh); color: var(--siyoh); background: #f1ecff; }
+#order-form .field-wrap.valid #order-name, #order-form .field-wrap.valid #order-phone { border-color: var(--siyoh); color: #1a1a1a; box-shadow: none; }
+/* Buyurtma qisqacha */
+.order-summary { margin: 16px 0 10px; padding: 14px; border-radius: 16px; background: #fff; border: 1.5px solid #e6e0fa; box-shadow: 0 4px 14px rgba(91, 63, 208, .08); }
+.order-summary .sum-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; color: #1a1a1a; margin-bottom: 10px; }
+.order-summary .sum-title svg { color: var(--siyoh); }
+.order-summary .sum-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #555; padding: 4px 0; }
+.order-summary .sum-row b { color: #1a1a1a; font-weight: 700; white-space: nowrap; }
+.order-summary .sum-disc b { color: #e53935; }
+.order-summary .sum-total { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed #d8d2ee; font-size: 17px; font-weight: 800; color: #1a1a1a; }
+.order-summary .sum-total b { color: #e53935; font-size: 19px; white-space: nowrap; }
+.order-summary .sum-note { margin: 8px 0 0; font-size: 12px; color: #2e7d32; font-weight: 600; }
