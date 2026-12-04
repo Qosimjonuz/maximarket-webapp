@@ -49,12 +49,12 @@
     <link rel="preconnect" href="https://maximarketbot-production.up.railway.app" crossorigin>
     <link rel="dns-prefetch" href="https://maximarketbot-production.up.railway.app">
     <link rel="preload" href="https://telegram.org/js/telegram-web-app.js" as="script">
-    <link rel="preload" href="style.css?v=20261204m" as="style">
+    <link rel="preload" href="style.css?v=20261204n" as="style">
 
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="i18n.js?v=20261204a"></script>
     <script src="early.js?v=20261202"></script>
-    <link rel="stylesheet" href="style.css?v=20261204m">
+    <link rel="stylesheet" href="style.css?v=20261204n">
     <link rel="stylesheet" href="newyear.css?v=20261204b">
 </head>
 <body>
@@ -135,6 +135,43 @@
         <div class="order-modal-content">
             <div class="order-modal-body">
                 <form id="order-form">
+                    <div class="slider">
+                        <div class="modal-img-wrap" id="modal-img-wrap">
+                            <div class="modal-img-spinner"></div>
+                            <img id="modal-image" src="" alt="Mahsulot rasmi" decoding="async">
+                            <button type="button" class="slider-btn prev" data-act="slide-prev" aria-label="Oldingi rasm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                            <button type="button" class="slider-btn next" data-act="slide-next" aria-label="Keyingi rasm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                            <div class="slider-dots" id="slider-dots"></div>
+                        </div>
+                        <div class="modal-thumbs" id="modal-thumbs"></div>
+                    </div>
+
+                    <div class="order-head">
+                        <h2 id="modal-title" class="order-title"></h2>
+                        <div class="order-price-block">
+                        <span class="order-old-price" id="modal-old-price"></span>
+                        <span class="order-new-price"><span id="modal-price"></span> so'm</span>
+                        <span class="order-discount-badge" id="modal-discount-badge"></span>
+                    </div>
+                    </div>
+
+                    <div class="order-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
+                            <span class="stat-text">Omborda: <b id="modal-stock">0</b> dona</span>
+                        </div>
+                    </div>
+
+                    <div id="size-section" class="order-option-section" style="display:none;">
+                        <div class="option-label">O'lchamni tanlang:</div>
+                        <div class="option-list" id="modal-sizes"></div>
+                    </div>
+
+                    <div id="color-section" class="order-option-section" style="display:none;">
+                        <div class="option-label">Rangni tanlang:</div>
+                        <div class="option-list" id="modal-colors"></div>
+                    </div>
+
                     <div class="countdown-block">
                         <p class="countdown-label">Aksiya tugashiga:</p>
                         <div class="countdown">
@@ -153,46 +190,9 @@
                     <label class="form-label">Telefon raqamingiz *</label>
                     <input type="tel" id="order-phone" placeholder="+998(__)-___-__-__" required>
 
-                    <div id="size-section" class="order-option-section" style="display:none;">
-                        <div class="option-label">O'lchamni tanlang:</div>
-                        <div class="option-list" id="modal-sizes"></div>
-                    </div>
-
-                    <div id="color-section" class="order-option-section" style="display:none;">
-                        <div class="option-label">Rangni tanlang:</div>
-                        <div class="option-list" id="modal-colors"></div>
-                    </div>
-
                     <div id="order-status" class="status"></div>
 
                     <button type="submit" class="order-submit-btn">Tasdiqlash</button>
-
-                    <div class="slider">
-                        <div class="modal-img-wrap" id="modal-img-wrap">
-                            <div class="modal-img-spinner"></div>
-                            <img id="modal-image" src="" alt="Mahsulot rasmi" decoding="async">
-                        </div>
-                        <div class="slider-controls">
-                            <button type="button" class="slider-btn prev" data-act="slide-prev">‹</button>
-                            <div class="slider-dots" id="slider-dots"></div>
-                            <button type="button" class="slider-btn next" data-act="slide-next">›</button>
-                        </div>
-                    </div>
-
-                    <h2 id="modal-title" class="order-title"></h2>
-
-                    <div class="order-price-block">
-                        <span class="order-old-price" id="modal-old-price"></span>
-                        <span class="order-new-price"><span id="modal-price"></span> so'm</span>
-                        <span class="order-discount-badge" id="modal-discount-badge"></span>
-                    </div>
-
-                    <div class="order-stats">
-                        <div class="stat-item">
-                            <span class="stat-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
-                            <span class="stat-text">Omborda: <b id="modal-stock">0</b> dona</span>
-                        </div>
-                    </div>
 
                     <div id="modal-description" class="order-description"></div>
 
@@ -218,7 +218,7 @@
     <script src="pixel.js?v=20261114"></script>
     <script src="newyear.js?v=20261204b"></script>
     <script src="delivery.js?v=20261202b" defer></script>
-    <script src="app.js?v=20261204j"></script>
+    <script src="app.js?v=20261204k"></script>
     <script src="lock.js?v=20261202"></script>
     <script src="sw-register.js?v=20261017"></script>
     <script src="install.js?v=20261027"></script>
