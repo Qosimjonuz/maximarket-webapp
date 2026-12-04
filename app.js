@@ -750,7 +750,10 @@ const WHY_CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" s
 function buildWhySection() {
     if (!isLoopingFeed()) return '';
     const items = ["Mahsulotni qo'lingizga olgach to'laysiz", "Butun O'zbekiston bo'ylab yetkazamiz", 'Yetkazish 1–4 kunda', 'Savollar uchun Telegram bot: @MaxiMarketUzbot'];
-    return `<div class="why-section"><div class="featured-header"><span class="featured-title">Nega MaxiMarket?</span></div><ul class="why-list">${items.map(t => `<li>${WHY_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`
+    const alts = ["Qo'lingizga olgach to'laysiz", "Butun O'zbekiston bo'ylab yetkazamiz", 'Yetkazish 1–4 kunda', 'Savollaringizga javob beramiz', 'Har kuni yangi chegirma'];
+    const slides = alts.map((a, i) => `<div class="mavsum-slide nega-slide"><img src="media/nega-${i + 1}.webp" alt="${a}" width="900" height="391" loading="lazy" decoding="async"></div>`).join('');
+    const dots = alts.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('');
+    return `<div class="why-section"><div class="featured-header"><span class="featured-title">Nega MaxiMarket?</span></div><div class="mavsum-wrap nega-wrap"><div class="mavsum-track" id="nega-track">${slides}</div><div class="mavsum-dots" id="nega-dots">${dots}</div></div><ul class="why-list">${items.map(t => `<li>${WHY_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`
 }
 
 // Promo rasmlar ("Nega MaxiMarket?" ostida): bosilganda tagida mos mahsulotlar
@@ -767,7 +770,7 @@ function buildPromoSection() {
     if (!isLoopingFeed()) return '';
     const avail = PROMOS.filter(t => promoProducts(t[0]).length);
     if (!avail.length) return '';
-    const bar = avail.map(t => `<button type="button" class="promo-card ${t[0] === activePromo ? 'active' : ''}" data-act="promo" data-v="${t[0]}" aria-label="${t[1]}" aria-expanded="${t[0] === activePromo}"><img src="media/promo-${t[0]}.webp" alt="${t[1]}" width="500" height="322" loading="lazy" decoding="async"></button>`).join('');
+    const bar = avail.map(t => `<button type="button" class="promo-card ${t[0] === activePromo ? 'active' : ''}" data-act="promo" data-v="${t[0]}" aria-label="${t[1]}" aria-expanded="${t[0] === activePromo}">${['', '-2', '-3'].map((x, i) => `<img class="${i ? '' : 'on'}" src="media/promo-${t[0]}${x}.webp" alt="${i ? '' : t[1]}" width="500" height="322" loading="lazy" decoding="async">`).join('')}</button>`).join('');
     const cards = activePromo ? promoProducts(activePromo).map(buildProductCard).join('') : '';
     return `<div class="promo-section box-frame box-promo" id="promo-section"><div class="promo-bar">${bar}</div>${cards ? `<div class="products-horizontal promo-row">${cards}</div>` : ''}</div>`;
 }
@@ -791,7 +794,6 @@ const MAVSUM = [
     ['yulduz', 'Yulduzli kechalar', /proyektor|planetarium|yulduz/]
 ];
 let activeMavsum = '';
-let mavsumTimer = null;
 function mavsumProducts(k) {
     const t = MAVSUM.find(x => x[0] === k);
     if (!t) return [];
@@ -806,23 +808,45 @@ function buildMavsumCarousel() {
     const dots = avail.map((t, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('');
     return `<div class="mavsum-wrap"><div class="mavsum-track" id="mavsum-track">${slides}</div><div class="mavsum-dots" id="mavsum-dots">${dots}</div></div>`;
 }
+const carouselTimers = {};
 function startMavsumCarousel() {
-    if (mavsumTimer) clearInterval(mavsumTimer);
-    const track = document.getElementById('mavsum-track');
+    startCarousel('mavsum-track', 'mavsum-dots', 4500);
+    startCarousel('nega-track', 'nega-dots', 5000);
+    startPromoRotation();
+}
+function startCarousel(trackId, dotsId, delay) {
+    if (carouselTimers[trackId]) clearInterval(carouselTimers[trackId]);
+    const track = document.getElementById(trackId);
     if (!track) return;
-    const dots = document.querySelectorAll('#mavsum-dots span');
+    const dots = document.querySelectorAll('#' + dotsId + ' span');
     const idx = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
     track.addEventListener('scroll', () => { const i = idx(); dots.forEach((d, j) => d.classList.toggle('active', j === i)); }, { passive: true });
     let paused = false;
     track.addEventListener('touchstart', () => { paused = true; }, { passive: true });
     track.addEventListener('touchend', () => { setTimeout(() => { paused = false; }, 6000); }, { passive: true });
-    mavsumTimer = setInterval(() => {
+    carouselTimers[trackId] = setInterval(() => {
         if (paused || document.hidden || !document.body.contains(track)) return;
         const n = track.children.length;
         if (n < 2) return;
         const next = (idx() + 1) % n;
         track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
-    }, 4500);
+    }, delay);
+}
+// Promo rasmlar har biri o'z joyida navbat bilan almashadi
+let promoRotTimer = null;
+function startPromoRotation() {
+    if (promoRotTimer) clearInterval(promoRotTimer);
+    promoRotTimer = setInterval(() => {
+        if (document.hidden) return;
+        document.querySelectorAll('.promo-card').forEach(card => {
+            const imgs = card.querySelectorAll('img');
+            if (imgs.length < 2) return;
+            let cur = [...imgs].findIndex(im => im.classList.contains('on'));
+            if (cur < 0) cur = 0;
+            imgs[cur].classList.remove('on');
+            imgs[(cur + 1) % imgs.length].classList.add('on');
+        });
+    }, 4000);
 }
 function setMavsum(k) {
     activeMavsum = activeMavsum === k ? '' : k;
