@@ -1596,3 +1596,13 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .promo-card.active { box-shadow: 0 0 0 3px var(--siyoh); transform: translateY(-1px); }
 .promo-row { margin-top: 10px; }
 @media (min-width: 900px) { .promo-bar { max-width: 720px; } }
+/* Mavsumiy chegirmalar ichidagi almashinuvchi rasmlar */
+.mavsum-wrap { margin: 0 0 12px; }
+.mavsum-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 16px; }
+.mavsum-track::-webkit-scrollbar { display: none; }
+.mavsum-slide { flex: 0 0 100%; scroll-snap-align: start; padding: 0; border: none; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mavsum-slide img { display: block; width: 100%; height: auto; aspect-ratio: 900 / 391; border-radius: 16px; }
+.mavsum-slide.active img { outline: 3px solid var(--siyoh); outline-offset: -3px; }
+.mavsum-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.mavsum-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(91,63,208,.25); transition: width .2s; }
+.mavsum-dots span.active { width: 18px; border-radius: 4px; background: var(--siyoh); }
