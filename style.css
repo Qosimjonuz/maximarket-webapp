@@ -1632,3 +1632,20 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .box-promo .more-btn { border-color: #f29d12; color: #b86e00; }
 .box-promo .more-btn.active { background: #f29d12; color: #fff; }
 .promo-bar { align-items: start; }
+/* Ramkalar foni to'liq rangli */
+.box-tabs { background: #f2558f; border-color: #f2558f; }
+.featured-section { background: #6f4fe0; border-color: #6f4fe0; }
+.box-seen { background: #15b394; border-color: #15b394; }
+.box-promo { background: #f7a51c; border-color: #f7a51c; }
+.featured-section .featured-header, .box-seen .featured-header { border-bottom-color: rgba(255,255,255,.45); }
+.featured-section .featured-title, .featured-section .featured-icon,
+.box-seen .featured-title, .box-seen .featured-icon { color: #fff; }
+.featured-section .mavsum-dots span, .box-seen .mavsum-dots span { background: rgba(255,255,255,.45); }
+.featured-section .mavsum-dots span.active { background: #fff; }
+.more-btn { border-color: #fff; background: #fff; }
+.box-tabs .more-btn { border-color: #fff; color: #c2185b; }
+.box-tabs .more-btn.active { background: #8e1446; border-color: #8e1446; color: #fff; }
+.box-promo .more-btn { border-color: #fff; color: #a35f00; }
+.box-promo .more-btn.active { background: #8a4d00; border-color: #8a4d00; color: #fff; }
+.tab-card.active, .promo-card.active { box-shadow: 0 0 0 3px #fff; }
+.mavsum-slide.active img { outline-color: #fff; }
