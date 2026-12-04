@@ -1074,11 +1074,38 @@ function formatPhone(value) {
 document.addEventListener('DOMContentLoaded', function() {
     const phoneInput = document.getElementById('order-phone');
     if (phoneInput) {
-        phoneInput.addEventListener('input', function() { this.value = formatPhone(this.value); });
+        phoneInput.addEventListener('input', function() { this.value = formatPhone(this.value); updateFieldChecks(); });
         phoneInput.addEventListener('focus', function() { if (!this.value) this.value = '+998'; });
     }
+    const nameInput = document.getElementById('order-name');
+    if (nameInput) nameInput.addEventListener('input', updateFieldChecks);
     initModalSwipe();
 });
+
+// Ism va telefon to'g'ri yozilganda o'ngdagi dumaloqda siyohrang belgi chiqadi
+function updateFieldChecks() {
+    const n = document.getElementById('order-name');
+    const ph = document.getElementById('order-phone');
+    const fn = document.getElementById('fw-name');
+    const fp = document.getElementById('fw-phone');
+    if (n && fn) fn.classList.toggle('valid', n.value.trim().length >= 4);
+    if (ph && fp) fp.classList.toggle('valid', ph.value.replace(/\D/g, '').length >= 12);
+}
+
+// Buyurtma qisqacha: narxlar faqat bazadan; yetkazish narxi delivery.js dagi bilan bir xil
+const DELIVERY_PRICE = 30000;
+function renderOrderSummary() {
+    if (!currentProduct) return;
+    const fmt = n => Number(n || 0).toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + " so'm";
+    const price = Number(currentProduct.price || 0);
+    const now = Number(currentProduct.discount_price || price);
+    const disc = price > now ? price - now : 0;
+    document.getElementById('sum-price').textContent = fmt(disc ? price : now);
+    document.getElementById('sum-disc-row').style.display = disc ? '' : 'none';
+    document.getElementById('sum-disc').textContent = '-' + fmt(disc);
+    document.getElementById('sum-dlv').textContent = '+' + fmt(DELIVERY_PRICE);
+    document.getElementById('sum-total').textContent = fmt(now + DELIVERY_PRICE);
+}
 
 
 // ==================== MODAL ====================
@@ -1123,6 +1150,8 @@ async function openModal(id) {
     }
     document.getElementById('modal-price').innerText = (currentProduct.discount_price || 0).toLocaleString();
     document.getElementById('modal-stock').innerText = currentProduct.stock || 0;
+    renderOrderSummary();
+    updateFieldChecks();
 
     const descEl = document.getElementById('modal-description');
     const formatted = formatDescription(pdesc(currentProduct));
