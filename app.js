@@ -1295,6 +1295,31 @@ function updateImage() {
     const dots = (currentProduct.images || []).map((_, i) =>
         `<span class="${i === currentImageIndex ? 'active' : ''}"></span>`).join('');
     document.getElementById('slider-dots').innerHTML = dots;
+    renderThumbs();
+}
+
+// Kichik yumaloq rasmlar (asosiy rasm ostida)
+function renderThumbs() {
+    const box = document.getElementById('modal-thumbs');
+    if (!box) return;
+    const imgs = currentProduct.images || [];
+    const many = imgs.length > 1;
+    document.getElementById('modal-img-wrap').classList.toggle('single', !many);
+    if (!many) { box.innerHTML = ''; box.hidden = true; return; }
+    box.hidden = false;
+    const key = String(currentProduct.id) + ':' + imgs.length;
+    if (box.getAttribute('data-key') !== key) {
+        box.setAttribute('data-key', key);
+        box.innerHTML = imgs.map((u, i) => `<button type="button" class="thumb" data-act="slide-go" data-v="${i}" aria-label="${i + 1}-rasm"><img src="${escapeHtml(getImageUrl(u, 200) || '')}" alt="" loading="lazy" decoding="async"></button>`).join('');
+    }
+    box.querySelectorAll('.thumb').forEach((b, i) => b.classList.toggle('active', i === currentImageIndex));
+    const act = box.querySelector('.thumb.active');
+    if (act && box.scrollWidth > box.clientWidth) box.scrollTo({ left: act.offsetLeft - box.clientWidth / 2 + act.clientWidth / 2, behavior: 'smooth' });
+}
+function goToImage(i) {
+    if (!currentProduct.images || !currentProduct.images[i] || i === currentImageIndex) return;
+    currentImageIndex = i;
+    updateImage();
 }
 
 function slideImage(dir) {
@@ -1483,6 +1508,7 @@ document.addEventListener('click', function(e) {
         case 'search-clear': clearSearch(); break;
         case 'slide-prev': slideImage(-1); break;
         case 'slide-next': slideImage(1); break;
+        case 'slide-go': goToImage(parseInt(v, 10)); break;
         case 'close-modal': closeModal(); break;
         case 'load-more': loadMoreProducts(); break;
     }
