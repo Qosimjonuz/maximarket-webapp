@@ -709,7 +709,7 @@ function tabProducts(tab) {
     if (tab === 'seen') return seenIds().map(byId).filter(Boolean).slice(0, 10);
     return [];
 }
-const MORE_ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const MORE_ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
 function moreBtn(act, v, label, active) {
     return `<button type="button" class="more-btn ${active ? 'active' : ''}" data-act="${act}" data-v="${v}" aria-label="${label}">Batafsil ko'rish ${MORE_ARROW}</button>`;
 }
