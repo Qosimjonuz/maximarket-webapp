@@ -1588,3 +1588,11 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .tab-card { width: 100%; max-width: none; flex: none; min-width: 0; }
 .tabs-bar .tab-btn { grid-column: 1 / -1; justify-self: start; flex: none; }
 @media (min-width: 900px) { .tabs-bar { max-width: 720px; } }
+/* Promo rasmlar ("Nega MaxiMarket?" ostida) */
+.promo-section { margin: 4px 0 16px; }
+.promo-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 2px; }
+.promo-card { padding: 0; border: none; background: transparent; border-radius: 16px; overflow: hidden; cursor: pointer; display: block; min-width: 0; -webkit-tap-highlight-color: transparent; transition: transform .15s, box-shadow .15s; }
+.promo-card img { display: block; width: 100%; height: auto; }
+.promo-card.active { box-shadow: 0 0 0 3px var(--siyoh); transform: translateY(-1px); }
+.promo-row { margin-top: 10px; }
+@media (min-width: 900px) { .promo-bar { max-width: 720px; } }
