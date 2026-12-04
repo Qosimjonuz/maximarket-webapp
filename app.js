@@ -682,7 +682,7 @@ function renderTodayDeal() {
     dealTimer = setInterval(tick, 1000);
 }
 
-const TABS = [['top', "Eng ko'p sotilganlar"], ['new', 'Yangi kelganlar'], ['seen', "Oxirgi ko'rilganlar"]];
+const TABS = [['top', "Eng ko'p sotilganlar"], ['new', 'Yangi kelganlar']];
 function seenIds() {
     try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]').filter(x => /^[0-9a-f]{24}$/.test(x)); } catch (e) { return []; }
 }
@@ -718,7 +718,21 @@ function buildTabsSection() {
         ? `<button type="button" class="tab-btn ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`
         : `<button type="button" class="tab-card ${t[0] === activeTab ? 'active' : ''}" data-act="tab" data-v="${t[0]}" aria-label="${t[1]}"><img src="media/tab-${t[0]}.webp" alt="${t[1]}" width="900" height="411" decoding="async"></button>`).join('');
     const cards = tabProducts(activeTab).map(buildProductCard).join('');
-    return `<div class="tabs-section" id="tabs-section"><div class="tabs-bar">${bar}</div><div class="products-horizontal tabs-row">${cards}</div></div>`;
+    return `<div class="tabs-section box-frame box-tabs" id="tabs-section"><div class="tabs-bar">${bar}</div><div class="products-horizontal tabs-row">${cards}</div></div>`;
+}
+// Oxirgi ko'rilganlar: alohida ramka, Mavsumiy chegirmalar ostida
+function buildSeenSection() {
+    if (!isLoopingFeed()) return '<div id="seen-section" hidden></div>';
+    const list = tabProducts('seen');
+    if (!list.length) return '<div id="seen-section" hidden></div>';
+    return `<div class="box-frame box-seen" id="seen-section"><div class="featured-header"><span class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="featured-title">Oxirgi ko'rilganlar</span></div><div class="products-horizontal">${list.map(buildProductCard).join('')}</div></div>`;
+}
+function refreshSeen() {
+    const el = document.getElementById('seen-section');
+    if (!el) return;
+    el.outerHTML = buildSeenSection();
+    attachAllListeners();
+    initImageObserver();
 }
 function refreshTabs() {
     const el = document.getElementById('tabs-section');
@@ -755,7 +769,7 @@ function buildPromoSection() {
     if (!avail.length) return '';
     const bar = avail.map(t => `<button type="button" class="promo-card ${t[0] === activePromo ? 'active' : ''}" data-act="promo" data-v="${t[0]}" aria-label="${t[1]}" aria-expanded="${t[0] === activePromo}"><img src="media/promo-${t[0]}.webp" alt="${t[1]}" width="500" height="322" loading="lazy" decoding="async"></button>`).join('');
     const cards = activePromo ? promoProducts(activePromo).map(buildProductCard).join('') : '';
-    return `<div class="promo-section" id="promo-section"><div class="promo-bar">${bar}</div>${cards ? `<div class="products-horizontal promo-row">${cards}</div>` : ''}</div>`;
+    return `<div class="promo-section box-frame box-promo" id="promo-section"><div class="promo-bar">${bar}</div>${cards ? `<div class="products-horizontal promo-row">${cards}</div>` : ''}</div>`;
 }
 function setPromo(k) {
     activePromo = activePromo === k ? '' : k;
@@ -865,6 +879,7 @@ function renderProducts() {
         `;
     }
 
+    html += buildSeenSection();
     html += buildWhySection();
     html += buildPromoSection();
     html += buildVideoSection();
@@ -1050,6 +1065,7 @@ async function openModal(id) {
     currentProduct = products.find(p => String(p.id) === String(id));
     if (!currentProduct) return;
     rememberSeen(id);
+    setTimeout(refreshSeen, 400);
 
     orderOpenedAt = Date.now();
     activeModal = 'order';

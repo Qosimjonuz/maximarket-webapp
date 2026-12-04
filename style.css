@@ -1606,3 +1606,12 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .mavsum-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
 .mavsum-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(91,63,208,.25); transition: width .2s; }
 .mavsum-dots span.active { width: 18px; border-radius: 4px; background: var(--siyoh); }
+/* Alohida ramkalar, har biri o'z rangida */
+.box-frame { border: 3px solid var(--siyoh); border-radius: 16px; padding: 10px 8px 8px; margin-bottom: 16px; position: relative; }
+.box-frame .products-horizontal { padding: 0 4px 6px; }
+.box-tabs { border-color: #e0457b; background: linear-gradient(180deg, #ffe6ef 0%, #ffffff 100%); box-shadow: 0 4px 16px rgba(224, 69, 123, .18); }
+.box-tabs .tabs-bar { padding: 0 0 10px; }
+.box-promo { border-color: #f29d12; background: linear-gradient(180deg, #fff1d6 0%, #ffffff 100%); box-shadow: 0 4px 16px rgba(242, 157, 18, .2); margin-top: 4px; }
+.box-seen { border-color: #14a38b; background: linear-gradient(180deg, #ddf6f0 0%, #ffffff 100%); box-shadow: 0 4px 16px rgba(20, 163, 139, .18); }
+.box-seen .featured-header { border-bottom-color: #9edfd2; }
+.box-seen .featured-title, .box-seen .featured-icon { color: #0e7f6c; }
