@@ -1700,7 +1700,12 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
     }
     .banner-slide { border-radius: 16px !important; }
     .banner-dots span { width: 8px !important; height: 8px !important; margin: 0 4px !important; }
+    /* Mavsumiy chegirmalar, Nega MaxiMarket va Oxirgi ko'rilganlar rasmlari asosiy banner balandligida (280px),
+       rasm kesilmaydi (yozuvlari to'liq ko'rinadi), markazda */
     .mavsum-wrap, .nega-wrap { max-width: 960px; margin-left: auto; margin-right: auto; }
+    .mavsum-slide img, .seen-banner {
+        height: 280px !important; width: auto !important; max-width: 100%; margin: 0 auto; border-radius: 16px;
+    }
 
     .products-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 12px !important; margin-top: 12px !important; }
     .featured-section .products-horizontal .product-card-h { width: 190px !important; }
