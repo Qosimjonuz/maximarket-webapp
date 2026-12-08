@@ -230,6 +230,29 @@ async function testLang(browser, base) {
   console.log('✓ til: rus tilida interfeys, til menyusi (uz, ru, en)');
 }
 
+async function testResilienceXss(browser, base) {
+  // telegram.org ochilmasa ham sayt ishlashi kerak; API'dan kelgan matn HTML bo'lib bajarilmasligi kerak
+  const evil = '<img src=x onerror="window.__xss=1">';
+  const prods = [{ ...PRODUCTS[0], sizes: [evil], description: evil + '\nIkkinchi qator' }];
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.route('https://telegram.org/**', (r) => r.abort());
+  await p.route(API + '/**', (r) => r.fulfill({ contentType: 'application/json', headers: CORS,
+    body: JSON.stringify(r.request().url().includes('/api/products') ? { products: prods } : { success: true }) }));
+  await p.goto(base + '/index.html');
+  await p.waitForSelector('.product-card-h, .big-product-card', { timeout: 10000 });
+  await p.evaluate((id) => openModal(id), prods[0].id);
+  await p.waitForSelector('#modal-sizes .size-btn');
+  await p.waitForTimeout(300);
+  assert.strictEqual(await p.evaluate(() => window.__xss), undefined, 'XSS bajarilmasligi kerak');
+  assert.strictEqual(await p.$$eval('#modal-sizes img, #modal-description img', (x) => x.length), 0, 'img teg yaratilmasin');
+  assert.ok((await p.textContent('#modal-description')).includes('<img'), 'tavsif oddiy matn bo\'lib chiqsin');
+  assert.deepStrictEqual(errors, [], 'telegram.org yo\'qligida JS xato');
+  await p.close();
+  console.log('✓ telegram.org ochilmasa ham ishlaydi; mahsulot matnidagi HTML bajarilmaydi');
+}
+
 (async () => {
   const srv = await serve();
   const base = 'http://127.0.0.1:' + srv.address().port;
@@ -241,6 +264,7 @@ async function testLang(browser, base) {
     await testStudio(browser, base);
     await testStudioMenu(browser, base);
     await testPixelFunnel(browser, base);
+    await testResilienceXss(browser, base);
   } finally {
     await browser.close(); srv.close();
   }
