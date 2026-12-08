@@ -1687,3 +1687,36 @@ html.mm-locked, html.mm-locked body { overflow: hidden; }
 .order-summary .sum-total { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed #d8d2ee; font-size: 17px; font-weight: 800; color: #1a1a1a; }
 .order-summary .sum-total b { color: #e53935; font-size: 19px; white-space: nowrap; }
 .order-summary .sum-note { margin: 8px 0 0; font-size: 12px; color: #2e7d32; font-weight: 600; }
+
+/* ==================== KOMPYUTER: IXCHAM KO'RINISH (egasi, 2026-12-09) ====================
+   Kartochkalar 6 ustun va kichikroq, banner past va tor, katta kartochka mo'tadil.
+   Telefon va planshet (1023px gacha) ko'rinishi o'zgarmaydi. */
+@media (min-width: 1024px) {
+    #products-container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    .banner-carousel {
+        width: calc(100% - 40px) !important; max-width: 960px !important;
+        height: 280px !important; border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.14) !important; margin-bottom: 16px !important;
+    }
+    .banner-slide { border-radius: 16px !important; }
+    .banner-dots span { width: 8px !important; height: 8px !important; margin: 0 4px !important; }
+    .mavsum-wrap, .nega-wrap { max-width: 960px; margin-left: auto; margin-right: auto; }
+
+    .products-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 12px !important; margin-top: 12px !important; }
+    .featured-section .products-horizontal .product-card-h { width: 190px !important; }
+    .product-card-h { padding: 8px !important; border-radius: 12px !important; }
+    .product-card-h:hover { transform: translateY(-2px) !important; }
+    .product-image-h { height: auto !important; aspect-ratio: 1 / 1; }
+    .product-title-h { font-size: 13px !important; min-height: 34px !important; }
+    .new-price-h { font-size: 15px !important; }
+    .old-price-h { font-size: 11px !important; }
+    .buy-btn-h { font-size: 13px !important; padding: 8px !important; }
+
+    .big-product-card { padding: 16px !important; gap: 20px !important; margin: 16px 0 !important; }
+    .big-product-image { width: 38% !important; height: 420px !important; }
+    .big-product-title { font-size: 22px !important; }
+    .big-product-desc { font-size: 15px !important; }
+    .big-new-price { font-size: 28px !important; }
+    .big-old-price { font-size: 15px !important; }
+    .big-buy-btn { padding: 14px !important; font-size: 17px !important; }
+}
