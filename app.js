@@ -1,6 +1,10 @@
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+// telegram.org yuklanmasa (sekin tarmoq, bloklangan) sayt baribir ishlashi uchun zaxira obyekt
+const tg = (window.Telegram && window.Telegram.WebApp) || {
+    initDataUnsafe: {}, ready() {}, expand() {}, sendData() {},
+    showAlert(m) { try { alert(m); } catch (e) {} },
+    BackButton: { show() {}, hide() {}, onClick() {}, offClick() {} }
+};
+try { tg.ready(); tg.expand(); } catch (e) {}
 
 const API_URL = "https://maximarketbot-production.up.railway.app";
 
@@ -367,7 +371,7 @@ function ptitle(p) {
     const l = window.MMLang && window.MMLang.lang;
     return noEmoji(unent((p && l && l !== 'uz' && p['title_' + l]) || (p && p.title) || ''));
 }
-// Tavsif tanlangan tilda; serverda HTML-escape qilingan holda keladi (innerHTML uchun shunday qoladi)
+// Tavsif tanlangan tilda; serverda HTML-escape qilingan bo'ladi, formatDescription baribir o'zi ham escape qiladi
 function pdesc(p) {
     const l = window.MMLang && window.MMLang.lang;
     return (p && l && l !== 'uz' && p['description_' + l]) || (p && p.description) || '';
@@ -549,13 +553,13 @@ function buildProductCard(p) {
     const fallbackImg = originalImageUrl(p.images && p.images[0]);
 
     return `
-    <div class="product-card-h" data-id="${productId}">
+    <div class="product-card-h" data-id="${escapeHtml(productId)}">
         <div class="product-image-h">
             <div class="img-spinner"></div>
             <img
                 src="${PLACEHOLDER_PIXEL}"
-                data-src="${realImg || ''}"
-                data-fallback="${fallbackImg || ''}"
+                data-src="${escapeHtml(realImg || '')}"
+                data-fallback="${escapeHtml(fallbackImg || '')}"
                 alt="${escapeHtml(ptitle(p).substring(0, 30))}"
                 decoding="async"
                 class="product-img"
@@ -583,13 +587,13 @@ function buildBigProductCard(p) {
     const description = pdesc(p).substring(0, 150);
 
     return `
-    <div class="big-product-card" data-id="${productId}">
+    <div class="big-product-card" data-id="${escapeHtml(productId)}">
         <div class="big-product-image">
             <div class="img-spinner"></div>
             <img
                 src="${PLACEHOLDER_PIXEL}"
-                data-src="${realImg || ''}"
-                data-fallback="${fallbackImg || ''}"
+                data-src="${escapeHtml(realImg || '')}"
+                data-fallback="${escapeHtml(fallbackImg || '')}"
                 alt="${escapeHtml(ptitle(p).substring(0, 30))}"
                 decoding="async"
                 class="product-img"
@@ -1111,7 +1115,7 @@ function renderOrderSummary() {
 // ==================== MODAL ====================
 function formatDescription(text) {
     if (!text || !text.trim()) return '';
-    return text.split('\n').map(l => l.trim()).filter(l => l).map(l => `<p>${l}</p>`).join('');
+    return text.split('\n').map(l => l.trim()).filter(l => l).map(l => `<p>${escapeHtml(unent(l))}</p>`).join('');
 }
 
 async function openModal(id) {
@@ -1163,7 +1167,7 @@ async function openModal(id) {
     if (currentProduct.sizes && currentProduct.sizes.length > 0) {
         sizeSection.style.display = 'block';
         sizesList.innerHTML = currentProduct.sizes.map(sz =>
-            `<button type="button" class="option-btn size-btn" data-size="${sz}">${sz}</button>`
+            `<button type="button" class="option-btn size-btn" data-size="${escapeHtml(sz)}">${escapeHtml(sz)}</button>`
         ).join('');
         sizesList.querySelectorAll('.size-btn').forEach(btn => {
             btn.addEventListener('click', function() {
