@@ -602,6 +602,59 @@
       box.appendChild(b);
     });
   }
+  // Plashkani videoning o'zida boshqarish: bir barmoq bilan surish, ikki barmoq bilan kattalashtirish/kichraytirish
+  // (kompyuterda sichqoncha bilan surish va g'ildirak bilan o'lcham). Matnlar o'z joyida suriladi.
+  function bannerHit(cx, cy) {
+    if (S.banner === 'none') return false;
+    var r = $('pbn').getBoundingClientRect(), pad = 14;
+    return r.width > 0 && cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad;
+  }
+  function initBannerGestures() {
+    var pts = {}, start = null, img = $('pbn');
+    function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+    function list() { return Object.keys(pts).map(function (k) { return pts[k]; }); }
+    function centre(p) {
+      var x = 0, y = 0; p.forEach(function (q) { x += q.x; y += q.y; });
+      return { x: x / p.length, y: y / p.length };
+    }
+    function dist(p) { return p.length < 2 ? 0 : Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
+    function begin() {
+      var p = list();
+      start = { rect: stage.getBoundingClientRect(), x: S.bannerX, y: S.bannerY, s: S.bannerScale, c: centre(p), d: dist(p) };
+    }
+    function end(e) {
+      if (!pts[e.pointerId]) return;
+      delete pts[e.pointerId];
+      if (Object.keys(pts).length) { begin(); return; }
+      start = null; img.classList.remove('grab'); saveDraft();
+    }
+    layer.addEventListener('pointerdown', function (e) {
+      if (e.target !== layer || S.banner === 'none') return;      // matn ustida bo'lsa, matn suriladi
+      if (!Object.keys(pts).length && !bannerHit(e.clientX, e.clientY)) return;
+      e.preventDefault();
+      try { layer.setPointerCapture(e.pointerId); } catch (err) { /* eski brauzer */ }
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      img.classList.add('grab');
+      begin();
+    });
+    layer.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId] || !start) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var p = list(), c = centre(p), r = start.rect;
+      S.bannerX = clamp(start.x + (c.x - start.c.x) / r.width, 0, 1);
+      S.bannerY = clamp(start.y + (c.y - start.c.y) / r.height, 0, 1);
+      if (p.length > 1 && start.d > 10) S.bannerScale = clamp(start.s * dist(p) / start.d, 0.2, 1.2);
+      placeBanner();
+    });
+    layer.addEventListener('pointerup', end);
+    layer.addEventListener('pointercancel', end);
+    stage.addEventListener('wheel', function (e) {
+      if (!bannerHit(e.clientX, e.clientY)) return;
+      e.preventDefault();
+      S.bannerScale = clamp(S.bannerScale * (e.deltaY < 0 ? 1.05 : 1 / 1.05), 0.2, 1.2);
+      placeBanner(); saveDraft();
+    }, { passive: false });
+  }
   function renderFrames() {
     optButtons('frames', FRAMES, 'data-frame', 'Hoshiya', setFrame);
     optButtons('banners', BANNERS, 'data-banner', 'Plashka', setBanner);
@@ -610,6 +663,7 @@
     $('bx').addEventListener('input', function () { S.bannerX = this.value / 100; placeBanner(); saveDraft(); });
     $('by').addEventListener('input', function () { S.bannerY = this.value / 100; placeBanner(); saveDraft(); });
     setFrame(S.frame); setBanner(S.banner);
+    initBannerGestures();
   }
 
   // ---------- sahifalar (Telegram ichidagi brauzerda) ----------

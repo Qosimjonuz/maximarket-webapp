@@ -101,3 +101,4 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .round.alt{background:var(--card);border:1px solid var(--line);font-size:18px}
 .seg-card{padding:8px 10px;margin:6px 0}
 .back{color:var(--muted);text-decoration:none;margin-right:6px;font-weight:700}
+.stage img.banner-ov.grab{outline:2px dashed rgba(255,255,255,.85);outline-offset:2px}
