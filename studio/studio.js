@@ -27,7 +27,7 @@
   var S = { clips: [], texts: [], music: null, videoVolume: 1, fit: 'cover', transition: 'none', tdur: 0.5, frame: 'f1', frameScale: 0.9,
     banner: 'none', bannerScale: 0.9, bannerX: 0.5, bannerY: 0.8 };
   var FRAMES = ['f1', 'f2', 'f3'];
-  var BANNERS = ['b1', 'b2'];
+  var BANNERS = ['b1', 'b2', 'b3', 'b4'];
   var USER = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || 'x';
   var DRAFT_KEY = 'maxistudio:' + USER;
   var $ = function (id) { return document.getElementById(id); };
