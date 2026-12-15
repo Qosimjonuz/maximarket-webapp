@@ -93,6 +93,19 @@ async function testStudio(browser, base) {
   await slide('bscale', 60); await slide('by', 75); await slide('bx', 40);
   const pb = await p.$eval('#pbn', (e) => ({ w: e.style.width, top: e.style.top, vis: getComputedStyle(e).display !== 'none' }));
   assert.deepStrictEqual(pb, { w: '60%', top: '75%', vis: true }, 'plashka ko\'rinishi');
+  // qo'l bilan: bir barmoq bilan 10% chapga va tepaga surish, keyin ikki barmoq bilan 2 barobar kichraytirish
+  const g = await p.evaluate(() => {
+    const L = document.getElementById('layer'), st = document.getElementById('stage').getBoundingClientRect();
+    const r = document.getElementById('pbn').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const ev = (t, id, cx, cy) => L.dispatchEvent(new PointerEvent(t, { pointerId: id, clientX: cx, clientY: cy, bubbles: true, cancelable: true, pointerType: 'touch' }));
+    const x2 = x - st.width * 0.1, y2 = y - st.height * 0.1;
+    ev('pointerdown', 1, x, y); ev('pointermove', 1, x2, y2); ev('pointerup', 1, x2, y2);
+    ev('pointerdown', 1, x2 - 40, y2); ev('pointerdown', 2, x2 + 40, y2);
+    ev('pointermove', 1, x2 - 20, y2); ev('pointermove', 2, x2 + 20, y2);
+    ev('pointerup', 1, x2 - 20, y2); ev('pointerup', 2, x2 + 20, y2);
+    return ['bscale', 'bx', 'by'].map((id) => +document.getElementById(id).value);
+  });
+  assert.deepStrictEqual(g, [30, 30, 65], 'plashkani barmoq bilan surish va kichraytirish');
   await p.click('.tabs button[data-tab=music]');
   await p.setInputFiles('#add-music', { name: 'v.m4a', mimeType: 'audio/mp4', buffer: Buffer.from('test') });
   await p.waitForSelector('#music-segs .seg-card');
@@ -108,10 +121,10 @@ async function testStudio(browser, base) {
   assert.deepStrictEqual(pr.clips.map((c) => [c.start, c.end]), [[0, 2], [4, 6]]);
   assert.deepStrictEqual(pr.music.segments, [{ start: 0, end: 1 }, { start: 2, end: 20 }]);
   assert.strictEqual(pr.frame, 'f2');
-  assert.deepStrictEqual([pr.frame_scale, pr.banner, pr.banner_scale, pr.banner_x, pr.banner_y], [0.8, 'b2', 0.6, 0.4, 0.75]);
+  assert.deepStrictEqual([pr.frame_scale, pr.banner, pr.banner_scale, pr.banner_x, pr.banner_y].map((v) => typeof v === 'number' ? Math.round(v * 100) / 100 : v), [0.8, 'b2', 0.3, 0.3, 0.65]);
   assert.deepStrictEqual(errors, [], 'studio\'da JS xato');
   await p.close();
-  console.log('✓ MaxiStudio: kesish, ovoz bo\'laklari, hoshiya o\'lchami, plashka, sahifa tugmasi');
+  console.log('✓ MaxiStudio: kesish, ovoz bo\'laklari, hoshiya o\'lchami, plashka (qo\'l bilan ham), sahifa tugmasi');
 }
 
 async function testStudioMenu(browser, base) {
